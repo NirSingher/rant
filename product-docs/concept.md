@@ -1,0 +1,81 @@
+# Concept
+
+Status: confirmed core, proposals marked · Updated: 2026-12-26
+
+What rant is, who it is for, and why it exists. The longer discussion that led here is in the [purpose, mission and value doc](https://claude.ai/artifact/Xo5MPPCFrNZ7RGoxi95n45); this file is the version kept with the code.
+
+## One sentence
+
+Rant is a person's place to think out loud, whenever and wherever they are, and to keep what comes out of it.
+
+## The problem
+
+People work through feelings, plans and stories by talking. Today that speech either vanishes, or ends up as one long transcript or chat thread that nobody reopens. The thinking is done, but nothing builds on it.
+
+## The core insight
+
+The time you want to rant is not the time you want feedback.
+
+People rant when something is on their mind, which is rarely when someone is ready to respond. A therapy hour forces speaking and feedback into one fixed slot. A voice chat with an assistant forces them into one conversation. Rant separates them: capture at any moment with no one answering, then ask for perspective when you are ready for it.
+
+## Mission
+
+**Rant turns what you say into context you own.**
+
+Three commitments follow from it:
+
+1. **Capturing is effortless.** One shortcut, any moment, nothing to set up and nothing to answer.
+2. **What accumulates is organized, traceable and editable.** Every item links back to the person's own words, and the person can correct it.
+3. **The result belongs to the person.** It moves with them to any AI or writing tool.
+
+## The product is the directory
+
+Rant is not a recorder and not a chatbot. The product is the **directory**: a growing, visible body of topics, needs, stories and decisions built from every rant, with the surrounding detail kept and not only a summary.
+
+Each new rant is added to what is already there. It can extend a topic, repeat a need, contradict something said earlier, or start something new. Over time the directory shows what keeps coming up, what changed, and what was said but never acted on.
+
+## What the person can do with it
+
+- **Look back.** See recurring topics, needs and stories, and how they changed.
+- **Prune.** When someone is heading in too many directions, see which paths to keep and which to drop.
+- **Plan.** Turn the same material into a plan or a decision with the trade-offs laid out, as strategic planning over time.
+- **Tell the story.** Use it as the base for a journal that brings memories back, a story arc, or a book.
+- **Get perspective on request.** Ask for a reflection when ready, not while still venting.
+
+## Rant types
+
+Status: the grouping principle is confirmed; the set of four is a starting point and open to change.
+
+Fewer than ten types, kept minimal. Rants share a type when rant's analysis of them would be the same.
+
+| Type | What the person is doing | What rant's analysis produces |
+|---|---|---|
+| Vent | Letting out what weighs on them (including preparing for a therapy session) | Emotions, triggers and recurring themes over time, and shifts in perspective |
+| Journal and memory | Recounting the day, a period, or events from their life | A dated timeline with threads linking days, people and places; the base for a story arc or a book |
+| Brainstorm | Throwing out ideas without filtering | Ideas clustered by theme, open questions and promising directions |
+| Plan and decide | Thinking through strategy or a choice | Options, trade-offs, commitments, and paths to prune |
+
+Open: does the person choose the type, or does rant detect it? See [decisions.md](decisions.md#open-questions). The proposal is to detect it afterwards so capture stays one gesture.
+
+## Where processing runs
+
+Confirmed (P-005): processing is in the cloud first. A transcript is sent to an AI model only with the person's consent. A private on-device mode follows on the same pipeline once it is good enough. The technical reasoning is in [engineering-docs](../engineering-docs/README.md).
+
+The honest consequence is that "context you own" means the directory lives with the person and can leave with them. It does not mean nothing ever leaves the phone. The consent screen has to say this plainly (see [user-flows.md](user-flows.md#flow-1-first-launch)).
+
+## What rant is not (yet)
+
+- **Not a therapy product.** Supporting a therapist or working on perspective and emotions is a possible future direction. It is not a commitment and nothing in the first version depends on it.
+- **Not a live conversation.** The first version does not talk back while the person is speaking.
+- **Not a notes app.** It does not ask the person to organize anything by hand.
+- **Not a general voice assistant.** It does not answer questions about the world.
+
+## Who it is for
+
+Not yet validated. The people Nir has described are: someone who wants to vent without burdening anyone and to see patterns later; someone ordering strategy over time and pruning paths; someone collecting memories and stories toward a book; and, possibly later, someone preparing for or working alongside a therapist. The first version should be built and tested with a small number of real people from the first two groups. See the [experiments](experiments/README.md).
+
+## Risks to keep in view
+
+- **The large assistants add similar organizing.** Voice capture and summaries are no longer a moat. The defensible parts are separation in time, trust, and portability. See [difference-from-chat-assistants.md](difference-from-chat-assistants.md).
+- **People may not reopen the directory.** The test of the whole idea is whether someone returns to it a month later. The third experiment is built to find out early: [connecting-the-dots.md](experiments/connecting-the-dots.md).
+- **Emotional content raises the bar on privacy.** Cloud processing is acceptable only with clear consent and honest wording.
