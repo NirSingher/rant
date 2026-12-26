@@ -8,11 +8,11 @@ The hard part is not summarising one recording. ChatGPT and Claude already do th
 
 ## 1. Pipeline
 
-Each stage writes its output and can be re-run independently. Raw inputs are never overwritten.
+Each stage writes its output and can be re-run independently. Raw transcripts are never overwritten. The recording is not kept ([E-012](decisions.md)), so the transcript is the earliest input that can be re-processed.
 
-1. **Ingest.** Audio, then a timestamped transcript. Stored immutable, with the engine and model version.
+1. **Ingest.** Transcribe the audio, then keep the timestamped transcript, immutable, with the engine, model version and per-segment confidence. Delete the audio once the transcript is safely saved.
 2. **Clean (view only).** Remove fillers and fix obvious mis-hearings into a readable version. The raw transcript stays.
-3. **Classify.** Label the recording with one or more of the four types: vent, journal/memory/story, brainstorm, plan/decision. A recording can be mixed, and the user can correct the label. The type chooses the extraction prompt in the next step, which is why the types are grouped by "would the analysis be the same".
+3. **Classify automatically.** Label the recording with one or more of the four types: vent, journal/memory/story, brainstorm, plan/decision. Nir's decision ([E-013](decisions.md)): detect the type automatically first, measure accuracy, then decide whether users must tag their own rants. Store the label with a confidence and where it came from (automatic or user). A recording can be mixed, and the user can correct the label, which also builds a labelled set for evaluation. If confidence is low, run a general extraction prompt instead of guessing. The type chooses the extraction prompt in the next step, which is why the types are grouped by "would the analysis be the same".
 4. **Extract.** Per type, produce structured items. Each item carries a pointer to the transcript span it came from.
    - Vent: emotions, triggers, the underlying need, people involved, what the user wished would happen.
    - Journal/memory/story: events, people, places, dates, feelings, a short narrative.

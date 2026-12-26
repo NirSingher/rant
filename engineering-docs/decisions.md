@@ -6,14 +6,16 @@ One row per decision. **Confirmed** means Nir decided it. **Proposed** means it 
 
 | ID | Date | Decision | Status | Source |
 |---|---|---|---|---|
-| E-001 | 2026-12-26 | Original audio is the source of truth. It is saved to disk in short segments while recording, and every transcript and extracted item links back to audio timestamps. | Proposed | [conclusions](conclusions.md), [capture-and-transcription](capture-and-transcription.md) |
+| E-001 | 2026-12-26 | Original audio is the source of truth, kept long term. | Superseded by E-012 | [conclusions](conclusions.md), [capture-and-transcription](capture-and-transcription.md) |
 | E-002 | 2026-12-26 | Transcription sits behind one `Transcriber` interface that records which engine and model made each result. | Proposed | [capture-and-transcription](capture-and-transcription.md) |
 | E-003 | 2026-12-26 | The first platform is iPhone. Android comes later. | Confirmed | [architecture](architecture.md) |
 | E-004 | 2026-12-26 | English only at launch. | Confirmed | [architecture](architecture.md) |
-| E-005 | 2026-12-26 | Transcribe on the phone with Apple's `SpeechAnalyzer`, which sets a minimum of iOS 26. Cloud transcription and a Whisper-family fallback are later options. | Proposed | [capture-and-transcription](capture-and-transcription.md), [architecture](architecture.md) |
+| E-005 | 2026-12-26 | Transcribe on the phone with Apple's `SpeechAnalyzer`, which sets a minimum of iOS 26. Cloud transcription and a Whisper-family fallback are later options. | Confirmed (iOS 26 minimum); engine proposed | [capture-and-transcription](capture-and-transcription.md), [architecture](architecture.md) |
 | E-006 | 2026-12-26 | Transcripts may be sent to a cloud model for processing, with consent. An on-device-only mode comes later on the same pipeline. | Confirmed | [content-processing](content-processing.md), [conclusions](conclusions.md) |
 | E-007 | 2026-12-26 | Processing is a staged, re-runnable pipeline: ingest, clean, classify (four types), extract, merge, synthesise. Raw inputs are never overwritten. | Proposed | [content-processing](content-processing.md) |
 | E-008 | 2026-12-26 | The directory is stored in SQLite, with generated Markdown files as the editable, portable view. | Proposed | [content-processing](content-processing.md) |
 | E-009 | 2026-12-26 | Data is local-first and sync-ready from the first version (stable IDs, immutable inputs, change tracking). Accounts and sync are built in a later phase. | Confirmed (direction) | [architecture](architecture.md) |
 | E-010 | 2026-12-26 | The first version has a login gate (Sign in with Apple). It authenticates calls to a thin backend that proxies the cloud model, so no model keys ship in the app. | Proposed | [architecture](architecture.md) |
 | E-011 | 2026-12-26 | Processing starts soon after recording when the phone is online, with opportunistic background work and catch-up when the app opens. No promise of a result within minutes. | Proposed | [content-processing](content-processing.md) |
+| E-012 | 2026-12-26 | The recording is not kept. Transcripts, tags, summaries, conclusions and other processed artifacts are kept. Audio is saved to disk in short segments while recording and deleted once its transcript is safely saved (that timing is our reading). Extracted items link to transcript spans. | Confirmed (not keeping audio); timing proposed | [conclusions](conclusions.md), [capture-and-transcription](capture-and-transcription.md) |
+| E-013 | 2026-12-26 | Rant type is detected and classified automatically. We measure accuracy, then decide whether users must tag their own rants. | Confirmed | [content-processing](content-processing.md), [conclusions](conclusions.md) |

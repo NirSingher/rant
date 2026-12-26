@@ -35,7 +35,7 @@ Status: living index · Updated: 2026-12-26
 Product vision, mission and specs live in [product-docs](../product-docs/README.md). The constraints that shape the engineering:
 
 - The iPhone app is the most important surface, and it comes first.
-- Capture is a shortcut that is easy to trigger and records raw audio. It does not need to be interactive.
+- Capture is a shortcut that is easy to trigger and records raw audio. It does not need to be interactive. The recording is deleted once its transcript is saved; transcripts and everything derived from them are kept.
 - Processing happens later, not while the user is talking.
 - Four rant types, grouped by whether the analysis would be the same: vent (including therapy prep), journal/memory/story, brainstorm, plan/decision.
 - The product is the directory: topics, needs and stories that build up over time, with the context kept. "Rant turns what you say into context you own."

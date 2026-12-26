@@ -12,7 +12,7 @@ Nothing downstream matters if a rant is lost or the app is slow to start recordi
 
 ### Principles
 
-- **Audio is the source of truth.** Always keep the original audio until the user deletes it. Transcripts can be regenerated with better models later, and transcripts and analyses link back to audio timestamps.
+- **Audio is temporary; the transcript is the source of truth.** Nir decided the recording itself is not kept ([E-012](decisions.md)). Audio is deleted once its transcript is safely saved: written to the database, non-empty, and covering the recorded length. That timing is our reading of his instruction, not his words. If transcription fails, the audio stays until a retry succeeds, so a failed transcription never loses a rant. Because audio goes, the first transcription has to be good enough, and extracted items link to transcript spans, not audio moments.
 - **Write to disk continuously.** Record in short segments (for example 30 to 60 seconds) in a compressed format (AAC/m4a, or Opus). A crash, a phone call or a killed process then loses seconds, not the rant.
 - **Do nothing heavy while recording.** No live transcription or LLM calls during capture. This keeps battery and thermal cost low and follows the "not interactive" decision.
 
@@ -32,7 +32,7 @@ Nothing downstream matters if a rant is lost or the app is slow to start recordi
 
 ### Format and size
 
-Speech at 24 to 32 kbps mono AAC or Opus is about 11 to 15 MB per hour, which is small enough to keep everything. Transcription models want 16 kHz mono, so conversion happens in the processing step and the stored original keeps its quality.
+Speech at 24 to 32 kbps mono AAC or Opus is about 11 to 15 MB per hour, so even a long rant is small while it waits for transcription. Transcription models want 16 kHz mono, so conversion happens in the transcription step.
 
 ## 2. Transcription
 
@@ -110,6 +110,6 @@ A heavy user at 30 minutes a day is 15 hours a month, which costs between about 
 
 ### Recommended shape
 
-Put transcription behind one interface (`Transcriber`: audio file in, timestamped segments out, with the engine and model version recorded on the result). Then engines can differ by platform and improve over time without touching the rest of the app. Because the audio is kept, any transcript can be redone with a better engine later.
+Put transcription behind one interface (`Transcriber`: audio file in, timestamped segments out, with the engine and model version recorded on the result). Then engines can differ by platform and improve over time without touching the rest of the app. Audio is deleted after transcription, so a transcript cannot be redone with a better engine later. Store per-segment confidence with each transcript, let the user correct the text, and rely on the evaluation in [conclusions.md](conclusions.md) to pick the engine well.
 
 See [conclusions.md](conclusions.md) for the engines to start with.
