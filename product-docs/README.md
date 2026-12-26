@@ -14,6 +14,7 @@ Product vision, mission, specs, user flows, experiments and decisions for rant. 
 | [experiments/README.md](experiments/README.md) | Which early tests should we run, how, and what counts as success? | Proposed | 2026-12-26 |
 | [experiments/action-button-capture.md](experiments/action-button-capture.md) | Can one press start a reliable recording from anywhere on an iPhone? | Proposed | 2026-12-26 |
 | [experiments/recording-length-trials.md](experiments/recording-length-trials.md) | How do transcription and processing hold up as recordings get longer? | Proposed | 2026-12-26 |
+| [experiments/rant-type-classification.md](experiments/rant-type-classification.md) | Does rant detect a rant's type accurately enough that the person never has to tag it? | Proposed | 2026-12-26 |
 | [experiments/connecting-the-dots.md](experiments/connecting-the-dots.md) | Does rant find real, useful connections between separate voice notes? | Proposed | 2026-12-26 |
 
 ## Find it fast
@@ -22,6 +23,7 @@ Product vision, mission, specs, user flows, experiments and decisions for rant. 
 |---|---|
 | The one-sentence mission | [concept.md](concept.md#mission) |
 | The four rant types | [concept.md](concept.md#rant-types) |
+| What rant keeps and what it deletes | [concept.md](concept.md#what-rant-keeps) |
 | Why not just use ChatGPT or Claude | [difference-from-chat-assistants.md](difference-from-chat-assistants.md) |
 | What ships first | [v1-scope.md](v1-scope.md) |
 | What the app does when I press the button | [user-flows.md](user-flows.md#flow-2-capture-a-rant) |

@@ -23,7 +23,7 @@ So voice capture plus a summary is not an edge. If rant only did this, the answe
 | Speak without being answered | A voice chat responds as you talk. You can ask it to stay quiet, but it is not built for that. | Records first. Responds only when asked, later. |
 | Build up over months | Each chat is a thread. Memory is opaque: you cannot see or fix what it kept. | A visible directory of topics, needs and stories that each rant is added to. |
 | See what changed | You have to ask, and the assistant has to find the old chats. | Shows recurring items, contradictions and shifts without being asked. |
-| Trace a claim back | A summary is not linked to the words it came from. | Every item links to the person's own words and the audio, separate from what the AI inferred. |
+| Trace a claim back | A summary is not linked to the words it came from. | Every item links to a passage of the person's own transcript, separate from what the AI inferred. |
 | Take it elsewhere | Locked into one product's memory. | Plain files the person owns, usable with any AI or writing tool. |
 | Start in one gesture | Probably possible by pointing the Action Button at the assistant app (to be checked on a device), but you land in a conversation that waits for you. | One press records. Nothing waits for a reply. See [the capture experiment](experiments/action-button-capture.md). |
 

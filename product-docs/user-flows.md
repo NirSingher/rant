@@ -25,7 +25,7 @@ The loop is the product. Capture is the part the person does every day. Everythi
 1. The person opens rant. A short screen says what it does in one line: "Say it out loud. Rant keeps it, sorts it, and gives it back when you ask."
 2. **Login gate:** sign in (proposed: Sign in with Apple, see [v1-scope.md](v1-scope.md#the-login-gate)).
 3. **Microphone permission** is requested with a reason: "To record what you say."
-4. **Consent screen**, in plain language: "To sort your rants, rant sends the text of what you say to an AI model. Your recordings stay on your phone. We never train models on your words. You can turn this off and still record." Buttons: Allow, Not now. (The sentence about training is proposal P-011 and must be confirmed before it appears.)
+4. **Consent screen**, in plain language: "To sort your rants, rant sends the text of what you say to an AI model. Rant does not keep your recordings: once the text is saved on your phone, the audio is deleted. We never train models on your words. You can turn this off and still record." Buttons: Allow, Not now. (The sentence about training is proposal P-011 and must be confirmed before it appears.)
 5. The person lands on the record screen with the shortcut instructions: "Set your Action Button to rant" and a link to do it.
 
 **What can go wrong:**
@@ -46,7 +46,7 @@ The loop is the product. Capture is the part the person does every day. Everythi
 **What can go wrong, and what rant does:**
 - The phone cannot start recording from the lock screen. Rant shows a notification that opens the app ready to record, and the experiment [action-button-capture](experiments/action-button-capture.md) measures how often this happens.
 - A call or alarm interrupts. What was recorded is saved, and the person is told the recording ended early.
-- The phone runs out of space or battery. Audio is saved in short pieces as it is recorded, so earlier pieces survive.
+- The phone runs out of space or battery. Audio is saved in short pieces as it is recorded, so earlier pieces survive until transcribed.
 - The person forgets to stop. The app shows an ongoing indicator and stops after a maximum length (to be set from the [length trials](experiments/recording-length-trials.md)), keeping what it has.
 
 The person is never asked to name, label or categorize anything at this point.
@@ -56,13 +56,13 @@ The person is never asked to name, label or categorize anything at this point.
 **Goal:** turn each recording into entries in the directory with no work from the person.
 
 1. When conditions allow (soon after recording if online, otherwise charging or Wi-Fi, otherwise next app open), rant transcribes the recording.
-2. Rant detects the rant type, extracts topics, needs, stories and decisions for that type, and merges them into the directory (the pipeline is in [engineering-docs](../engineering-docs/README.md)).
-3. The recording's status moves from **waiting** to **transcribed** to **done**. Optionally a quiet notification says "Rant sorted 3 recordings", with no content in it.
+2. Rant detects the rant type automatically (the person does not tag it), extracts topics, needs, stories and decisions for that type, and merges them into the directory (the pipeline is in [engineering-docs](../engineering-docs/README.md)).
+3. As soon as the transcript is saved on the phone, the audio is deleted (P-019, proposed timing). The recording's status moves from **waiting** to **transcribed** to **done**. Optionally a quiet notification says "Rant sorted 3 recordings", with no content in it.
 
 **What can go wrong:**
 - No network or consent not given. Status stays **waiting**, with the reason shown.
-- Processing fails. Status shows **needs retry** and rant retries later. The audio is never lost.
-- A recording was classified wrongly. The person can change it (Flow 5).
+- Processing fails. Status shows **needs retry** and rant retries later. The audio is kept until its transcript has been saved (P-019), so a failure does not lose the rant.
+- A recording was classified wrongly. The person can change its type (Flow 5). How often this happens is what the [classification experiment](experiments/rant-type-classification.md) measures.
 
 ## Flow 4: Browse the directory
 
@@ -70,7 +70,7 @@ The person is never asked to name, label or categorize anything at this point.
 
 1. The person opens the directory. The first view lists topics, needs and stories, newest and most frequent first, with the type filter.
 2. They open an item, for example "Worried about the job change". It shows a short summary, how often it came up, and a timeline of the rants it came from.
-3. Under the summary they see **their own words**, each passage marked with the date, and a play button for the audio. Anything the AI inferred is shown differently from what the person said.
+3. Under the summary they see **their own words**, each passage marked with the date. There is no audio to play, because recordings are not kept. Anything the AI inferred is shown differently from what the person said.
 4. They can follow a link from one item to a related item, for example from a topic to the need underneath it.
 
 **What can go wrong:**
@@ -101,8 +101,8 @@ Rant never sends a reflection unprompted in v1.
 
 Proposed (P-012), included in v1 only if Nir confirms it.
 
-1. In Settings the person taps **Export**. Rant produces a folder of Markdown files plus the audio, and opens the share sheet.
-2. In Settings the person taps **Delete everything**, confirms, and rant deletes recordings, transcripts and the directory from the phone and from anywhere rant sent them (see the open question on retention in [decisions.md](decisions.md#open-questions)).
+1. In Settings the person taps **Export**. Rant produces a folder of Markdown files (transcripts, tags, summaries and the directory), and opens the share sheet.
+2. In Settings the person taps **Delete everything**, confirms, and rant deletes transcripts and the directory (and any audio still waiting to be transcribed) from the phone and from anywhere rant sent them (see the open question on retention in [decisions.md](decisions.md#open-questions)).
 
 ## Flows left out of v1
 

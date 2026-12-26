@@ -2,19 +2,21 @@
 
 Status: proposed · Updated: 2026-12-26
 
-Three small tests to run before the app is built out. Each one tries to settle a question that would otherwise be a guess. They are experiments, not features: the point is to learn something, and a failed experiment is a useful result.
+Four small tests to run before the app is built out. Each one tries to settle a question that would otherwise be a guess. They are experiments, not features: the point is to learn something, and a failed experiment is a useful result.
 
 | Experiment | The question | Why it comes early |
 |---|---|---|
 | [Action Button capture](action-button-capture.md) | Can one press start a reliable recording from anywhere on an iPhone? | If capture is not effortless, nothing else matters. iOS has limits on starting recording from a locked or background state. |
 | [Recording length trials](recording-length-trials.md) | How do transcription and processing hold up from one minute to an hour? | Rants are long and rambling. The answer sets maximum length, chunking, cost and wait time. |
+| [Rant-type classification](rant-type-classification.md) | Does rant detect a rant's type accurately enough that the person does not need to tag it? | Nir decided on automatic detection and will decide on tagging from the result. It also reuses the recordings from the length trials. |
 | [Connecting the dots](connecting-the-dots.md) | Does rant find real, useful connections between separate voice notes, better than pasting them into a chat? | This is the product's central bet. If it fails, the positioning in [difference-from-chat-assistants.md](../difference-from-chat-assistants.md) is wrong. |
 
 ## Suggested order
 
 1. **Action Button capture** first, since it needs only a tiny prototype and tells us if the primary trigger works.
 2. **Recording length trials** next, since it needs recordings and a basic pipeline and feeds the engineering decisions on transcription.
-3. **Connecting the dots** last, since it needs a few weeks of real notes and the pipeline from the second experiment. Start collecting the notes during the first two: begin recording real rants now with any recorder and keep them.
+3. **Rant-type classification** alongside the length trials, on the same recordings, and again on real rants as they accumulate.
+4. **Connecting the dots** last, since it needs a few weeks of real notes and the pipeline from the second experiment. Start collecting the notes during the first two: begin recording real rants now with any recorder and keep them.
 
 The third experiment's collection phase can run alongside the other two. It has the longest wait.
 
@@ -38,4 +40,4 @@ Every experiment doc has the same parts: what it tries, setup, how to run it, wh
 
 ## Relation to the engineering evaluation
 
-[engineering-docs/conclusions.md](../../engineering-docs/conclusions.md) proposes a small evaluation of transcription engines and a prototype of one-gesture capture. The first two experiments here are the product-side version of the same work and should share their recordings and prototype, so that nothing is collected twice.
+[engineering-docs/conclusions.md](../../engineering-docs/conclusions.md) proposes a small evaluation of transcription engines and a prototype of one-gesture capture. The first two experiments here, and the classification one, are the product-side version of the same work and should share their recordings and prototype, so that nothing is collected twice.

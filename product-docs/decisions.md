@@ -20,16 +20,20 @@ Every product decision, who made it, and whether it is settled. Only Nir confirm
 | P-012 | 2026-12-26 | The person can export their whole directory as plain Markdown and delete everything, at any time. | **proposed** | [difference-from-chat-assistants.md](difference-from-chat-assistants.md#5-portable-and-private) |
 | P-013 | 2026-12-26 | The login gate uses a real sign-in provider (Sign in with Apple is the natural fit on iPhone) so later sync attaches to the same identity. No person's data is stored on a server by the gate itself. | **proposed** | [v1-scope.md](v1-scope.md#the-login-gate) |
 | P-014 | 2026-12-26 | The first capture trigger is the iPhone Action Button, with a Lock Screen control as a second trigger. The in-app button always exists. | **proposed** | [experiments/action-button-capture.md](experiments/action-button-capture.md) |
-| P-015 | 2026-12-26 | The three early tests (Action Button capture, recording-length trials, connecting the dots) run as experiments before the app is built out, with the success thresholds in each doc. All thresholds are proposals. | **proposed** | [experiments/README.md](experiments/README.md) |
+| P-016 | 2026-12-26 | **iOS 26 is the minimum version.** | confirmed | [v1-scope.md](v1-scope.md#confirmed-constraints) |
+| P-017 | 2026-12-26 | Rant **detects and classifies the rant type automatically**. We evaluate how accurate the classification is, and only then decide whether the person must tag their own rants. | confirmed (tagging decision deferred to the evaluation) | [experiments/rant-type-classification.md](experiments/rant-type-classification.md) |
+| P-018 | 2026-12-26 | Rant keeps the transcript and everything processed from a rant afterwards: tags, summaries, conclusions and other derived items. **The recording itself is not kept.** | confirmed | [concept.md](concept.md#what-rant-keeps) |
+| P-019 | 2026-12-26 | The audio is deleted once its transcript has been safely saved on the phone, and not before. This is our reading of P-018. Nir has not said when the audio goes. | **proposed** (timing) | [concept.md](concept.md#what-rant-keeps) |
+| P-015 | 2026-12-26 | The early tests (Action Button capture, recording-length trials, connecting the dots, and rant-type classification) run as experiments before the app is built out. The first three are Nir's; the fourth was added after P-017, with the success thresholds in each doc. All thresholds are proposals. | **proposed** | [experiments/README.md](experiments/README.md) |
 
 ## Open questions
 
 These have no answer yet. They are the ones most likely to change the docs.
 
-1. **Type selection.** Does the person pick the rant type when recording, or does rant detect it afterwards? (Proposal: detect afterwards, let the person correct it. Keeps capture to one gesture.)
-2. **What is stored where, and for how long.** Audio, transcripts and the directory each need a rule for what stays on the phone, what goes to the cloud, and what is deleted after processing. This is tied to the engineering decisions on storage and to P-011 and P-012.
+1. ~~**Type selection.**~~ Answered by P-017: rant detects the type. Still open: whether the person must tag their own rants, to be decided from the [classification experiment](experiments/rant-type-classification.md).
+2. **What is stored where, and for how long.** Partly answered by P-018 and P-019: the audio is not kept, and everything derived from it is. Still open: what a cloud model provider retains of a transcript, and how long, which depends on the vendor chosen. This is tied to the engineering decisions on storage and to P-011 and P-012.
 3. **What feedback looks like and what triggers it.** On request only, on a schedule, or a gentle prompt? The first version could ship with request-only.
 4. **Which capture triggers after the Action Button.** Lock Screen control, widget, watch, or a Shortcut. See [the capture experiment](experiments/action-button-capture.md).
 5. **GPL-3.0 and a hosted product.** The repository is under GPL-3.0. Does that fit the plan for a hosted service and an App Store release? This needs a licensing check before the app is published.
-6. **Minimum iOS version.** The engineering proposal prefers Apple's on-device speech engine, which needs a recent iOS. The minimum version decides how many iPhones can run rant.
+6. ~~**Minimum iOS version.**~~ Answered by P-016: iOS 26.
 7. **Which sign-in provider for the gate** (see P-013).

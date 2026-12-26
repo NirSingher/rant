@@ -55,7 +55,15 @@ Fewer than ten types, kept minimal. Rants share a type when rant's analysis of t
 | Brainstorm | Throwing out ideas without filtering | Ideas clustered by theme, open questions and promising directions |
 | Plan and decide | Thinking through strategy or a choice | Options, trade-offs, commitments, and paths to prune |
 
-Open: does the person choose the type, or does rant detect it? See [decisions.md](decisions.md#open-questions). The proposal is to detect it afterwards so capture stays one gesture.
+Confirmed (P-017): rant detects and classifies the type automatically, so capture stays one gesture. How accurate that is will be measured in the [classification experiment](experiments/rant-type-classification.md). Only if it is not accurate enough do we ask the person to tag their own rants.
+
+## What rant keeps
+
+Confirmed (P-018): rant keeps the transcript and everything produced from a rant after it is recorded: its type tag, summaries, conclusions, and the topics, needs and stories in the directory. **The recording itself is not kept.**
+
+The person's own words are therefore the transcript, and every item in the directory links to a passage of it. There is no audio to replay.
+
+Proposed (P-019), our reading and not Nir's words: the audio is deleted once its transcript has been saved safely on the phone, and not before. Until then it is kept, so a failed transcription or a full disk does not lose a rant. One consequence to be aware of: a transcript cannot be redone with a better engine later, so the transcript has to be good enough the first time. The [length trials](experiments/recording-length-trials.md) check that.
 
 ## Where processing runs
 

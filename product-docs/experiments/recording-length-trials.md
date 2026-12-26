@@ -27,6 +27,7 @@ It tests three things separately, because they can fail separately:
 
 ## How to run it
 
+0. **Keep the audio for the trial.** The app will delete audio once the transcript is saved (P-019), but the trial needs the audio to re-run transcription and to hand-correct references. Keep these files in a private folder and delete them when the trial ends.
 1. Record everything on the prototype from the [capture experiment](action-button-capture.md) or any recorder that saves the full audio.
 2. For each recording, transcribe with each engine. Log the time taken.
 3. Hand-correct three 2-minute excerpts per recording (from the start, the middle and the end) to be the reference.
@@ -42,7 +43,7 @@ It tests three things separately, because they can fail separately:
 
 **Extraction**
 - *Recall of planted facts:* how many of the 10 appear in the output, split by where they were said (first third, middle third, last third).
-- *Type classification:* does rant's detected type match what the person intended?
+- *Type classification:* tracked here only as a side check. The full evaluation is in [rant-type-classification.md](rant-type-classification.md), which reuses these recordings.
 
 **Faithfulness**
 - Every item in the output must link to a passage and timestamp. Count items with no supporting passage, and items whose passage does not say that.
@@ -62,9 +63,10 @@ Proposed thresholds, not agreed. Cost needs real vendor prices at the time of th
 | Recall of planted facts | 90% or more overall, and no third more than 10 points below the best third | 75% to 90% | under 75%, or a clear "lost in the middle" gap |
 | Items without a supporting passage | 5% or fewer | 5% to 15% | over 15% |
 | Wrong merges | None in the set | 1 to 2 | 3 or more |
-| Type classification agrees with the person | 80% or more | 60% to 80% | under 60% |
 | Time to done for a 30-minute rant | 10 minutes or less when online | 10 to 30 minutes | over 30 minutes |
 | Cost of a heavy user for a month | At most the price we would be willing to charge for it (to be set, for example under a small fraction of a subscription price) | Within 2 times that | Over 2 times |
+
+Transcription accuracy matters more than it first looks: because rant does not keep the audio (P-018), the transcript cannot be redone later with a better engine. If transcription only passes with the cloud engine, that is a stronger reason to use it.
 
 The pass line is applied to the length where the result holds, which gives the answer, not a single yes or no: "rant works well up to 30 minutes in one piece, and needs chunking beyond that".
 
