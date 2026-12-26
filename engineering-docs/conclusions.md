@@ -1,6 +1,6 @@
 # Conclusions
 
-Status: **proposed**, for Nir to confirm or change. Date: 2026-12-26.
+Status: **proposed**, for Nir to confirm or change, except decision 5 below, which Nir confirmed on 2026-12-26. Date: 2026-12-26.
 
 These rest on this reading of "processing could be done offline": **processing is deferred** (it runs after the recording, possibly using the network), and a fully no-connection mode is a later option. If the stricter reading is required from day one, see [What changes if offline means no connection](#what-changes-if-offline-means-no-connection).
 
@@ -22,6 +22,8 @@ Each result records which engine and model produced it, so engines can change wi
 Ingest, clean, classify (four types), extract per type, merge into the directory, then periodic synthesis. Raw inputs are never overwritten, and each stage records its model and prompt version. See [content-processing.md](content-processing.md).
 
 ### 5. Processing models: hybrid, with the cloud doing merge and synthesis
+**Confirmed by Nir (2026-12-26):** transcripts may go to a cloud model with consent. Ship with cloud processing and add a private, on-device-only mode later on the same pipeline when it is good enough.
+
 - On-device for cheap private steps: classification, titling, name redaction.
 - A strong cloud model for extraction, merge and synthesis, because small on-device models are weak at keeping a directory consistent over months and at writing a good reflection, and the on-device context windows are small.
 - This needs an honest privacy line in the product: transcripts are sent to a model provider for processing, with consent, minimal content, and no-training terms. The "context you own" claim is about where the directory lives and that it is exportable, not about nothing ever leaving the phone. This is the decision most worth Nir's attention, because it shapes the pitch.
@@ -59,7 +61,7 @@ Opportunistic background work (charging or Wi-Fi), plus catch-up on app open. Do
 
 ## Open questions for Nir
 
-1. **Where may transcripts go for processing?** Cloud model with consent (recommended), or on-device only for the first release?
+1. ~~Where may transcripts go for processing?~~ Answered: cloud with consent, on-device mode later.
 2. **Which platforms first?** iOS first lets us use Apple's engine and App Intents and keeps the first build simple. Both at once means a Whisper-family model, and probably a cross-platform framework.
 3. **Which languages at launch?**
 4. **Do we want an account and sync in the first version,** or a single device with export? This decides whether Markdown lives in iCloud Drive or on a server.
