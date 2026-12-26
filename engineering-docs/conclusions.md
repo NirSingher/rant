@@ -1,6 +1,10 @@
 # Conclusions
 
-Status: **proposed**, for Nir to confirm or change, except decision 5 below, which Nir confirmed on 2026-12-26. Date: 2026-12-26.
+Status: proposed, except where marked confirmed · Updated: 2026-12-26
+
+The numbered decisions are logged with IDs in [decisions.md](decisions.md). The platform and scope are in [architecture.md](architecture.md).
+
+**Confirmed by Nir (2026-12-26):** iPhone first, English only, cloud processing with consent and an on-device mode later, a login gate in the first version, and accounts and sync built into the architecture but implemented later.
 
 These rest on this reading of "processing could be done offline": **processing is deferred** (it runs after the recording, possibly using the network), and a fully no-connection mode is a later option. If the stricter reading is required from day one, see [What changes if offline means no connection](#what-changes-if-offline-means-no-connection).
 
@@ -13,8 +17,8 @@ Record in short segments straight to disk, keep the original audio, and never bl
 Each result records which engine and model produced it, so engines can change without touching the rest of the app.
 
 ### 3. Transcription engine: on-device by default, cloud as an opt-in upgrade
-- **iOS 26 and later:** Apple's `SpeechAnalyzer`. Free, private, fast, no duration cap.
-- **Android, and iOS before 26:** a Whisper-family model on the device (small-class), with voice-activity detection ahead of it.
+- **First version (iPhone, English):** Apple's `SpeechAnalyzer`, which needs iOS 26 or later. Free, private, fast, no duration cap.
+- **Later:** a Whisper-family model on the device (English-only weights are smaller and more accurate for English) as a fallback for older iPhones, and the main engine on Android, with voice-activity detection ahead of it.
 - **Cloud batch transcription:** off by default, available for users who want higher accuracy on hard audio, using a vendor with no-training and short-retention terms. At today's listed prices a heavy user costs roughly $0.60 to $5 a month, so it is affordable if we pay for it.
 - Why on-device first: rants are emotional and the product promise is context you own. The accuracy risk is real but is checked by the evaluation below, and because audio is kept, upgrading later is free.
 
@@ -52,25 +56,25 @@ Opportunistic background work (charging or Wi-Fi), plus catch-up on app open. Do
 | Risk | Why it matters | How to settle it |
 |---|---|---|
 | Lock-screen and background recording on iOS | The fastest capture path is the one developers report failing (audio session activation errors, Live Activity start errors) | Prototype the Action Button and Lock Screen control on real devices before building anything else |
-| Android microphone foreground service from a Quick Settings tile | New background-start limits on recent Android versions (unverified) | Prototype on Android 14 and later on two vendors |
+| Android microphone foreground service from a Quick Settings tile (later phase) | New background-start limits on recent Android versions (unverified) | Prototype when Android is planned |
 | On-device accuracy on real rants | Public benchmarks use clean read speech | The evaluation below |
 | Whisper hallucinations on long silences | Rants have pauses | Voice-activity detection plus checks in the evaluation |
 | Apple on-device model context size on current devices | Determines how much chunking the on-device steps need | Read `contextSize` on a test device |
 | Cloud pricing and terms | Prices above come from an aggregator and move often | Check vendor pages and data-retention terms when choosing a vendor |
-| Languages | Not yet decided. Apple covers about 30 locales and Whisper 100+ | Decide supported languages for the first release |
 
 ## Open questions for Nir
 
 1. ~~Where may transcripts go for processing?~~ Answered: cloud with consent, on-device mode later.
-2. **Which platforms first?** iOS first lets us use Apple's engine and App Intents and keeps the first build simple. Both at once means a Whisper-family model, and probably a cross-platform framework.
-3. **Which languages at launch?**
-4. **Do we want an account and sync in the first version,** or a single device with export? This decides whether Markdown lives in iCloud Drive or on a server.
+2. ~~Which platforms first?~~ Answered: iPhone first.
+3. ~~Which languages at launch?~~ Answered: English only.
+4. ~~Account and sync in the first version?~~ Answered: a login gate now, sync designed in and built later. See [architecture.md](architecture.md).
+5. **Is iOS 26 as the minimum acceptable?** It follows from choosing Apple's engine. If it shuts out too many target users, add the Whisper-family fallback to the first version.
 
 ## Next step: a small evaluation before building
 
-1. Collect or record 10 to 15 sample rants of 1 to 30 minutes in realistic conditions (walking, car, kitchen, quiet room), including some in the user's other languages.
+1. Collect or record 10 to 15 sample rants of 1 to 30 minutes in realistic conditions (walking, car, kitchen, quiet room), in English.
 2. Run each through Apple `SpeechAnalyzer`, a small and a medium Whisper-family model, and one or two cloud APIs. Compare error rate on a hand-corrected sample, behaviour in silences, and time and battery on a mid-range phone.
 3. Run the same transcripts through the extract and merge steps on a cloud model and on an on-device model. Judge whether the resulting directory entries are correct and useful after five or six recordings.
-4. Prototype one-gesture capture on iOS and Android.
+4. Prototype one-gesture capture on iPhone (Action Button and Lock Screen).
 
 The results settle decisions 3 and 5 with data and not guesses.

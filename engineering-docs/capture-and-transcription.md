@@ -1,5 +1,9 @@
 # Capture and transcription
 
+Status: options, with the iPhone-first conclusion in [conclusions.md](conclusions.md) · Updated: 2026-12-26
+
+Scope update: the first version is iPhone only and English only ([E-003, E-004](decisions.md)). The Android and multi-language material below is kept for later phases.
+
 Two problems: getting audio recorded reliably with almost no friction, and turning it into text.
 
 ## 1. Capture

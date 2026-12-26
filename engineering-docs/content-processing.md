@@ -1,5 +1,7 @@
 # Content processing
 
+Status: options, with the conclusion in [conclusions.md](conclusions.md) · Updated: 2026-12-26
+
 After transcription, rant has a pile of messy monologue. Processing turns it into the directory: topics, needs, stories and so on that build up over time, with the context kept.
 
 The hard part is not summarising one recording. ChatGPT and Claude already do that. The hard part is **merging each new recording into a growing body of context without losing the original words, and keeping the result useful a month later.**
