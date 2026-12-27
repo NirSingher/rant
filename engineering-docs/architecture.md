@@ -54,7 +54,7 @@ Sync is a later phase, but it is cheap to prepare for now and expensive to retro
 
 | Option | How it works | Pros | Cons |
 |---|---|---|---|
-| CloudKit (private database) | Records and files sync through the user's iCloud | No servers to run, the data lives in the user's own iCloud, good fit for "context you own" | Apple-only, which blocks Android and web later; limited server-side processing |
+| CloudKit (private database) | Records and files sync through the user's iCloud | No servers to run, the data lives in the user's own iCloud, good fit for a directory the user keeps | Apple-only, which blocks Android and web later; limited server-side processing |
 | Own backend | Phone syncs changes to our server (database plus object storage) | Works for any platform, enables server-run processing, one source for the pipeline | We run and secure it, and we hold user data |
 | File sync (iCloud Drive folder of Markdown) | Sync the Markdown view only | Simple, portable | Does not carry history or provenance well; conflict-prone |
 

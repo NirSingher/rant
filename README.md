@@ -1,6 +1,6 @@
 # rant
 
-Rant is a place to think out loud, whenever and wherever you are. You speak, and rant turns what you say into context you own: a directory of topics, needs and stories that builds up over time.
+Rant is a place to think out loud, whenever and wherever you are. You speak, and rant gives what you say a shape you can come back to. It catches the tidbits, turns abstract thoughts into clear, concrete ones, and connects the dots when you need them. What builds up is a directory of topics, needs and stories that is yours to keep.
 
 This repository holds the docs first and the code later. It is licensed under GPL-3.0.
 

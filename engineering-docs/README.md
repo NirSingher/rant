@@ -23,7 +23,7 @@ Product vision, mission and specs live in [product-docs](../product-docs/README.
 - Capture is a shortcut that is easy to trigger and records raw audio. It does not need to be interactive. The recording stays on the phone only and never goes to the cloud; transcripts and everything derived from them are kept.
 - Processing happens later, not while the user is talking.
 - Four rant types, grouped by whether the analysis would be the same: vent (including therapy prep), journal/memory/story, brainstorm, plan/decision.
-- The product is the directory: topics, needs and stories that build up over time, with the context kept. "Rant turns what you say into context you own."
+- The product is the directory: topics, needs and stories that build up over time, with the context kept. "Rant gives what you say a shape you can come back to."
 - Rant days and processing days are separate. Some days the user rants. Other days, when ready, they process everything they said into conclusions, action items and more. Later, the artifacts of rants should be usable by other processes, workflows or products, so the design keeps a clean extension point for that ([E-017](decisions.md), [architecture.md](architecture.md#extension-point-workflows-over-rant-artifacts)).
 
 ## What "offline" means here
