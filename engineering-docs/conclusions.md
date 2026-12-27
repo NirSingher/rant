@@ -20,7 +20,7 @@ Record in short segments straight to disk and never block recording on anything 
 What this means:
 - Audio is never uploaded to, synced through or stored on our servers. Nir confirmed that the user's own iCloud device backup carrying it is fine: that is the user's cloud, not ours. So audio is not excluded from device backup, and it can survive a lost phone.
 - A transcript can be redone with a better engine only within the 24-hour window. After the sweep it cannot, so the first transcription has to be good. Processing (extract, merge, synthesise) can always be re-run from the transcript. Store per-segment confidence and let the user correct text.
-- A recording over 24 hours old with no saved transcript is not covered by Nir's instruction. We propose the sweep only removes audio whose transcript is saved and complete, and keeps the rest, retries, and warns the user (open question 7).
+- A recording over 24 hours old with no saved transcript is not covered by Nir's instruction. Nir confirmed ([E-016](decisions.md)): the sweep only removes audio whose transcript is saved and complete, and keeps the rest, retries, and warns the user.
 - Extracted items link to transcript spans, and to audio moments where useful.
 - Storage stays small, since at most about a day of audio is on the phone. A heavy user at 30 minutes a day holds under 10 MB. The user can still delete a recording early. Keep audio storage and the sweep behind one component, in case the retention rule changes.
 - The sweep cannot be guaranteed daily on iOS, because background time is granted by the system. Run it at app launch and in an opportunistic background task, so recordings are removed "at least" 24 hours after they were made, and usually soon after.
@@ -74,7 +74,7 @@ Opportunistic background work (charging or Wi-Fi), plus catch-up on app open. Do
 | Whisper hallucinations on long silences | Rants have pauses | Voice-activity detection plus checks in the evaluation |
 | Audio is lost with the phone, or not yet transcribed | Audio is local only on our side and swept after 24 hours ([E-014](decisions.md), [E-015](decisions.md)) | Transcripts are kept and later synced, so the directory survives. Only the last day of audio is at risk. iCloud device backup may hold it, but is not relied on |
 | A bad transcript cannot be redone after 24 hours | The sweep removes the audio ([E-015](decisions.md)) | Coverage check, confidence scores, user correction, and an engine chosen by the evaluation |
-| Recording not transcribed within 24 hours | Nir's rule does not say what to do | Keep it until transcribed, retry, and warn the user (proposal, open question 7) |
+| Recording not transcribed within 24 hours | Nir's rule does not say what to do | Keep it until transcribed, retry, and warn the user (confirmed, [E-016](decisions.md)) |
 | Automatic classification may be wrong | Wrong type means the wrong extraction prompt | The classification evaluation below decides whether users must tag |
 | Apple on-device model context size on current devices | Determines how much chunking the on-device steps need | Read `contextSize` on a test device |
 | Cloud pricing and terms | Prices above come from an aggregator and move often | Check vendor pages and data-retention terms when choosing a vendor |
@@ -87,7 +87,7 @@ Opportunistic background work (charging or Wi-Fi), plus catch-up on app open. Do
 4. ~~Account and sync in the first version?~~ Answered: a login gate now, sync designed in and built later. See [architecture.md](architecture.md).
 5. ~~Is iOS 26 as the minimum acceptable?~~ Answered: yes.
 6. ~~Is iCloud device backup of the audio acceptable?~~ Answered: yes, it is the user's cloud. Never our cloud.
-7. **What happens to a recording more than 24 hours old with no saved transcript?** Our recommendation: do not delete it until its transcript is saved; retry, and show the user a warning. The alternative is deleting it anyway, which loses a rant.
+7. ~~What happens to a recording more than 24 hours old with no saved transcript?~~ Answered: keep it until transcribed, retry, and warn the user.
 
 ## Next step: a small evaluation before building
 
