@@ -10,7 +10,7 @@ A lookup from topic to the section that covers it. For the list of docs, see [RE
 | Transcription engines, accuracy, price per hour | [capture-and-transcription.md](capture-and-transcription.md#2-transcription) |
 | Rant types and what gets extracted from each | [content-processing.md](content-processing.md#1-pipeline) |
 | On-device vs cloud models, privacy trade-off | [content-processing.md](content-processing.md#2-where-processing-runs) |
-| When processing runs (background, catch-up) | [content-processing.md](content-processing.md#3-when-processing-runs-the-deferred-part) |
+| When processing runs (background, catch-up) | [content-processing.md](content-processing.md#3-when-processing-runs-not-in-real-time) |
 | How the directory is stored, Markdown vs database | [content-processing.md](content-processing.md#4-how-the-directory-is-stored) |
 | Login, backend, model proxy | [architecture.md](architecture.md#components) |
 | Sync, multi-device, Android | [architecture.md](architecture.md#accounts-and-sync-phase-2-designed-now-built-later) |

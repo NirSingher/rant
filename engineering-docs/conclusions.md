@@ -6,7 +6,7 @@ The numbered decisions are logged with IDs in [decisions.md](decisions.md). The 
 
 **Confirmed by Nir:** iOS 26 is acceptable as the minimum, audio is kept on the phone and never in the cloud (2026-12-27; transcripts, tags, summaries and conclusions are kept too), rants are classified automatically first with accuracy evaluated before deciding on user tags, iPhone first, English only, cloud processing with consent and an on-device mode later, a login gate in the first version, and accounts and sync built into the architecture but implemented later.
 
-These rest on this reading of "processing could be done offline": **processing is deferred** (it runs after the recording, possibly using the network), and a fully no-connection mode is a later option. If the stricter reading is required from day one, see [What changes if offline means no connection](#what-changes-if-offline-means-no-connection).
+These rest on Nir's meaning of "offline", settled on 2026-12-27 ([E-018](decisions.md)): **not in real time**. Recording works with no connection and is queued. Processing assumes a connection and runs when the phone is online. A fully on-device mode with no connection is a later option, described in [On-device-only mode (later)](#on-device-only-mode-later).
 
 ## Decisions
 
@@ -58,7 +58,7 @@ Opportunistic background work (charging or Wi-Fi), plus catch-up on app open. Do
 - Recording and processing are separated in time on purpose. This is the product's differentiator, so there is no live feedback while recording.
 - Processing quality on the directory (merge and synthesis) matters more than raw transcription accuracy, since an LLM can repair small transcription errors from context but cannot recover a topic that was merged wrongly.
 
-## What changes if offline means no connection
+## On-device-only mode (later)
 
 - Transcription is unchanged (on-device already).
 - Processing would use on-device models only: classification and per-recording summaries are feasible, merge and synthesis would be noticeably weaker and would need chunking to fit small context windows. Device support would be limited to recent phones.

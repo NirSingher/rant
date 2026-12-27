@@ -28,8 +28,12 @@ Product vision, mission and specs live in [product-docs](../product-docs/README.
 
 ## What "offline" means here
 
-1. **Deferred.** Processing runs after recording, possibly using the network. The conclusions rest on this reading.
-2. **Without a connection.** Everything runs on the phone. A later mode ([E-006](decisions.md)).
+Settled by Nir (2026-12-27, [E-018](decisions.md)): **offline means "not in real time".** It does not mean "without a connection".
+
+- Recording always works without a connection.
+- Processing assumes a connection. A recording waits in a queue until the phone is online, then its processing runs.
+- Nothing happens while the user is talking. Results arrive after, in their own time.
+- A fully on-device mode with no connection is a separate, later option ([E-006](decisions.md)).
 
 ## Evidence quality
 

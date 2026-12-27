@@ -63,7 +63,13 @@ The user supplies their own model API key, or points the app at their own server
 | Same on iOS and Android | No | Yes | Mostly | Yes |
 | Build effort | High (tuning small models) | Low | Medium | Low |
 
-## 3. When processing runs (the "deferred" part)
+## 3. When processing runs (not in real time)
+
+"Offline" means not in real time ([E-018](decisions.md)). Recording needs no connection. Processing needs one, so work waits in a queue until the phone is online.
+
+- **Two queues, with different needs.** Transcription runs on the phone and needs no connection, so it runs soon after recording even when offline. Processing (classify, extract, merge) calls the cloud model and waits for a connection. So the queue that waits for the network holds transcripts, not audio, and the 24-hour audio sweep is not delayed by being offline ([E-015](decisions.md)).
+- **No loss while waiting.** Queued items are stored in the local database and survive restarts. The user sees per-recording status: recorded, transcribed, waiting for connection, processed.
+- **Retries.** Failed or interrupted calls retry with backoff when the connection returns.
 
 - **After recording, if online and the phone is not stressed:** a short delay, then run stages 2 to 5. Best experience, because the result is ready when the user next opens the app.
 - **Background tasks:** iOS `BGProcessingTask` and Android WorkManager can run work while charging or on Wi-Fi, but the OS decides when. iOS in particular gives no guarantee. Design for "usually done by morning", not "done in five minutes".

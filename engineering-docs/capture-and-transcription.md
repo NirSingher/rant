@@ -102,7 +102,7 @@ A heavy user at 30 minutes a day is 15 hours a month, which costs between about 
 | Privacy | Best | Best | Needs consent and trusted vendor |
 | Accuracy on messy speech | Unknown, good on clean | Good, depends on model size | Best |
 | Cost to us | None | None | Cents per hour |
-| Works with no connection | Yes | Yes | No (deferred until online) |
+| Works with no connection | Yes | Yes | No (waits until online) |
 | Battery and heat | Low (optimised engine) | Moderate to high | Low (upload only) |
 | Android | No | Yes | Yes |
 | Languages | About 30 | 100+ | 50 to 100+ |
