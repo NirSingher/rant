@@ -1,6 +1,6 @@
 # Capture and transcription
 
-Status: options, with the iPhone-first conclusion in [conclusions.md](conclusions.md) · Updated: 2026-12-26
+Status: options, with the iPhone-first conclusion in [conclusions.md](conclusions.md) · Updated: 2026-12-27
 
 Scope update: the first version is iPhone only and English only ([E-003, E-004](decisions.md)). The Android and multi-language material below is kept for later phases.
 
@@ -12,7 +12,7 @@ Nothing downstream matters if a rant is lost or the app is slow to start recordi
 
 ### Principles
 
-- **Audio is temporary; the transcript is the source of truth.** Nir decided the recording itself is not kept ([E-012](decisions.md)). Audio is deleted once its transcript is safely saved: written to the database, non-empty, and covering the recorded length. That timing is our reading of his instruction, not his words. If transcription fails, the audio stays until a retry succeeds, so a failed transcription never loses a rant. Because audio goes, the first transcription has to be good enough, and extracted items link to transcript spans, not audio moments.
+- **Audio stays on the phone, never in the cloud.** Nir's decision of 2026-12-27 ([E-014](decisions.md)), which replaces the earlier choice to delete audio after transcription ([E-012](decisions.md)). The recording is kept locally "for now" and is never uploaded, synced or backed up to the cloud. Transcripts and derived artifacts are kept as well. Because the audio is kept, a transcript can be redone with a better engine, and extracted items can link to both transcript spans and audio moments. We propose that the user can delete any recording, and that audio files are excluded from iCloud device backup so they do not reach the cloud that way. If transcription fails, the audio is still there to retry.
 - **Write to disk continuously.** Record in short segments (for example 30 to 60 seconds) in a compressed format (AAC/m4a, or Opus). A crash, a phone call or a killed process then loses seconds, not the rant.
 - **Do nothing heavy while recording.** No live transcription or LLM calls during capture. This keeps battery and thermal cost low and follows the "not interactive" decision.
 
@@ -32,7 +32,7 @@ Nothing downstream matters if a rant is lost or the app is slow to start recordi
 
 ### Format and size
 
-Speech at 24 to 32 kbps mono AAC or Opus is about 11 to 15 MB per hour, so even a long rant is small while it waits for transcription. Transcription models want 16 kHz mono, so conversion happens in the transcription step.
+Speech at 24 to 32 kbps mono AAC or Opus is about 11 to 15 MB per hour, so an hour is small, but a heavy user adds up (about 7 GB a year at 30 minutes a day, a rough estimate). Plan storage management: show how much space recordings use and let the user delete them. Transcription models want 16 kHz mono, so conversion happens in the transcription step.
 
 ## 2. Transcription
 
@@ -93,7 +93,7 @@ Prices below are per audio minute for batch (non-streaming) use, as listed by a 
 A heavy user at 30 minutes a day is 15 hours a month, which costs between about $0.60 (Groq) and $5.40 (OpenAI top tier). That is small next to the LLM cost of processing, and small enough to include in a subscription or leave to a bring-your-own-key option.
 
 - Pros: best accuracy on hard audio, no model on the phone, identical behaviour on both platforms, easy to swap vendors.
-- Cons: audio leaves the device. For an app whose pitch includes owning your context, and whose content is often emotional, that needs a clear user-facing consent and a vendor with no-training and short-retention terms. Uploads on mobile networks need resumable background transfer.
+- Cons: audio leaves the device, which conflicts with [E-014](decisions.md). **Not offered while audio must stay off the cloud.** The material is kept here for the record. For an app whose pitch includes owning your context, and whose content is often emotional, that needs a clear user-facing consent and a vendor with no-training and short-retention terms. Uploads on mobile networks need resumable background transfer.
 
 ### Comparison
 
@@ -110,6 +110,6 @@ A heavy user at 30 minutes a day is 15 hours a month, which costs between about 
 
 ### Recommended shape
 
-Put transcription behind one interface (`Transcriber`: audio file in, timestamped segments out, with the engine and model version recorded on the result). Then engines can differ by platform and improve over time without touching the rest of the app. Audio is deleted after transcription, so a transcript cannot be redone with a better engine later. Store per-segment confidence with each transcript, let the user correct the text, and rely on the evaluation in [conclusions.md](conclusions.md) to pick the engine well.
+Put transcription behind one interface (`Transcriber`: audio file in, timestamped segments out, with the engine and model version recorded on the result). Then engines can differ by platform and improve over time without touching the rest of the app. Audio is kept on the device, so a transcript can be redone with a better engine later. Still store per-segment confidence with each transcript and let the user correct the text.
 
 See [conclusions.md](conclusions.md) for the engines to start with.

@@ -1,26 +1,26 @@
 # Conclusions
 
-Status: proposed, except where marked confirmed · Updated: 2026-12-26
+Status: proposed, except where marked confirmed · Updated: 2026-12-27
 
 The numbered decisions are logged with IDs in [decisions.md](decisions.md). The platform and scope are in [architecture.md](architecture.md).
 
-**Confirmed by Nir (2026-12-26):** iOS 26 is acceptable as the minimum, the recording itself is not kept (transcripts, tags, summaries and conclusions are), rants are classified automatically first with accuracy evaluated before deciding on user tags, iPhone first, English only, cloud processing with consent and an on-device mode later, a login gate in the first version, and accounts and sync built into the architecture but implemented later.
+**Confirmed by Nir:** iOS 26 is acceptable as the minimum, audio is kept on the phone and never in the cloud (2026-12-27; transcripts, tags, summaries and conclusions are kept too), rants are classified automatically first with accuracy evaluated before deciding on user tags, iPhone first, English only, cloud processing with consent and an on-device mode later, a login gate in the first version, and accounts and sync built into the architecture but implemented later.
 
 These rest on this reading of "processing could be done offline": **processing is deferred** (it runs after the recording, possibly using the network), and a fully no-connection mode is a later option. If the stricter reading is required from day one, see [What changes if offline means no connection](#what-changes-if-offline-means-no-connection).
 
 ## Decisions
 
-### 1. The transcript is the source of truth; audio is temporary
-**Updated 2026-12-26 after Nir's decision.** Nir said the recording itself should not be kept, while transcripts, tags, summaries, conclusions and any other artifacts of processing are kept. This replaces the earlier proposal to keep the original audio ([E-001](decisions.md) is superseded by [E-012](decisions.md)).
+### 1. Audio stays on the phone, never in the cloud; transcripts and artifacts are kept
+**Updated 2026-12-27 after Nir's decision.** History: on 2026-12-26 Nir said the recording should not be kept ([E-012](decisions.md)). On 2026-12-27 he changed it: keep the audio on the local device for now, but not in the cloud ([E-014](decisions.md)). Transcripts, tags, summaries, conclusions and other processed artifacts are kept as before. The original proposal to keep audio as the source of truth ([E-001](decisions.md)) was superseded in between.
 
-Record in short segments straight to disk, never block recording on anything else, then delete the audio once its transcript is safely saved. **That deletion timing is our reading, not Nir's words.** On failure the audio stays until a retry works.
+Record in short segments straight to disk and never block recording on anything else. Keep the audio on the device only.
 
-What this changes:
-- Extracted items link to transcript spans, not audio moments.
-- A transcript cannot be redone with a better engine later. Processing (extract, merge, synthesise) can still be re-run from the transcript.
-- The first transcription must be good. Store per-segment confidence and let the user correct text.
-- Audio never needs syncing or backing up, which makes later sync lighter. See [architecture.md](architecture.md).
-- If cloud transcription is ever offered, the audio is uploaded only for the call and the vendor must not retain it.
+What this means:
+- Audio is never uploaded, synced or stored in the cloud. We propose excluding it from iCloud device backup too, since a backup would put it in the cloud by another route (unconfirmed, see open question 6).
+- A transcript can be redone with a better engine, and processing can be re-run, so the first transcription need not be perfect.
+- Extracted items link to transcript spans, and to audio moments where useful.
+- The user needs a way to see how much space recordings use and to delete them. "For now" suggests this may change, so keep audio storage behind one component that can be changed later.
+- Cloud transcription cannot be offered while this holds, because it sends audio to a vendor. Transcripts still go to the cloud model for processing, which Nir confirmed ([E-006](decisions.md)).
 
 ### 2. Transcription is deferred and sits behind one `Transcriber` interface
 Each result records which engine and model produced it, so engines can change without touching the rest of the app.
@@ -28,8 +28,8 @@ Each result records which engine and model produced it, so engines can change wi
 ### 3. Transcription engine: on-device by default, cloud as an opt-in upgrade
 - **First version (iPhone, English):** Apple's `SpeechAnalyzer`, which needs iOS 26 or later. Free, private, fast, no duration cap.
 - **Later:** a Whisper-family model on the device (English-only weights are smaller and more accurate for English) as a fallback for older iPhones, and the main engine on Android, with voice-activity detection ahead of it.
-- **Cloud batch transcription:** off by default, available for users who want higher accuracy on hard audio, using a vendor with no-training and short-retention terms. At today's listed prices a heavy user costs roughly $0.60 to $5 a month, so it is affordable if we pay for it.
-- Why on-device first: rants are emotional and the product promise is context you own. The accuracy risk is real and, since audio is deleted, cannot be fixed later by re-transcribing. That makes the evaluation below more important.
+- **Cloud batch transcription:** not offered while audio must stay off the cloud ([E-014](decisions.md)). If that changes, it would be off by default, with a vendor on no-training and short-retention terms. At today's listed prices a heavy user costs roughly $0.60 to $5 a month.
+- Why on-device first: rants are emotional and the product promise is context you own. The accuracy risk is real but is checked by the evaluation below, and because audio is kept on the device, upgrading the engine later and re-transcribing is possible.
 
 ### 4. Processing is a staged, re-runnable pipeline
 Ingest, clean, classify (four types, detected automatically, see [E-013](decisions.md)), extract per type, merge into the directory, then periodic synthesis. Raw inputs are never overwritten, and each stage records its model and prompt version. See [content-processing.md](content-processing.md).
@@ -68,7 +68,8 @@ Opportunistic background work (charging or Wi-Fi), plus catch-up on app open. Do
 | Android microphone foreground service from a Quick Settings tile (later phase) | New background-start limits on recent Android versions (unverified) | Prototype when Android is planned |
 | On-device accuracy on real rants | Public benchmarks use clean read speech | The evaluation below |
 | Whisper hallucinations on long silences | Rants have pauses | Voice-activity detection plus checks in the evaluation |
-| A bad transcript cannot be redone | The audio is deleted after transcription ([E-012](decisions.md)) | Coverage check before deleting, confidence scores, user correction, and a strong first-pass engine chosen by the evaluation |
+| Audio on the phone is lost with the phone | Audio is local only ([E-014](decisions.md)), and excluded from backup by our proposal | Transcripts and artifacts are kept in the account later, so the directory survives. Decide whether audio loss matters |
+| Local storage grows | About 7 GB a year at 30 minutes a day (rough estimate) | Storage screen and user deletion |
 | Automatic classification may be wrong | Wrong type means the wrong extraction prompt | The classification evaluation below decides whether users must tag |
 | Apple on-device model context size on current devices | Determines how much chunking the on-device steps need | Read `contextSize` on a test device |
 | Cloud pricing and terms | Prices above come from an aggregator and move often | Check vendor pages and data-retention terms when choosing a vendor |
@@ -80,7 +81,7 @@ Opportunistic background work (charging or Wi-Fi), plus catch-up on app open. Do
 3. ~~Which languages at launch?~~ Answered: English only.
 4. ~~Account and sync in the first version?~~ Answered: a login gate now, sync designed in and built later. See [architecture.md](architecture.md).
 5. ~~Is iOS 26 as the minimum acceptable?~~ Answered: yes.
-6. **Is deleting the audio right after the transcript is saved what you meant?** Our reading, not yet confirmed. A short grace period (for example until processing finishes) is an alternative, at the cost of keeping sensitive audio a little longer.
+6. **Which parts of our reading of "keep audio local, not cloud" are right?** We assume: audio is never uploaded, never synced, and excluded from iCloud device backup; the user can delete recordings. If you are fine with iCloud backup carrying it, say so, since it also protects against losing audio with a lost phone.
 
 ## Next step: a small evaluation before building
 

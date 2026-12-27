@@ -1,6 +1,6 @@
 # Architecture plan
 
-Status: proposed · Updated: 2026-12-26
+Status: proposed · Updated: 2026-12-27
 
 How the pieces fit, in phases. It builds on the decisions in [decisions.md](decisions.md) and the options in [capture-and-transcription.md](capture-and-transcription.md) and [content-processing.md](content-processing.md).
 
@@ -8,7 +8,7 @@ How the pieces fit, in phases. It builds on the decisions in [decisions.md](deci
 
 - **iPhone only.** Native Swift and SwiftUI. No cross-platform framework until Android is on the table.
 - **English only.**
-- **Recording is not kept.** The audio is temporary and the transcript is the source of truth ([E-012](decisions.md)).
+- **Audio stays on the phone and never goes to the cloud** ([E-014](decisions.md)). Transcripts and derived artifacts are kept and later synced.
 - **Rant type is detected automatically** ([E-013](decisions.md)).
 - **Login gate in place from day one.** Users sign in before using the app. Accounts exist so the app can call the cloud model safely. Sync does not exist yet.
 - **Minimum iOS 26** (confirmed by Nir). Apple's `SpeechAnalyzer` needs it, so no Whisper-family fallback is needed in the first version.
@@ -21,8 +21,8 @@ iPhone app (Swift)                              Backend (thin, phase 1)
 │ Capture   Action Button,   │                  │ Auth: verify Sign in     │
 │           Lock Screen,     │                  │   with Apple, issue      │
 │           widget, Shortcut │                  │   session tokens         │
-│ Temp audio (deleted after  │
-│   transcript is saved)     │                  │ Model proxy: forwards    │
+│ Audio store (local only,   │
+│   m4a segments)            │                  │ Model proxy: forwards    │
 │ Transcriber (SpeechAnalyzer)│   HTTPS + token  │   requests to the LLM,   │
 │ Pipeline runner  ──────────┼─────────────────▶│   rate limits per user,  │
 │ Local DB (SQLite)          │                  │   keeps no transcripts   │
@@ -44,7 +44,7 @@ Putting a model key in the app would let anyone extract it and run up our bill. 
 Sync is a later phase, but it is cheap to prepare for now and expensive to retrofit. Rules for the local database:
 
 1. **Stable IDs.** Every record has a UUID (a time-ordered kind such as UUIDv7) created on the device. No auto-increment keys.
-2. **Immutable inputs.** Transcripts and extraction results are written once and never edited. Audio is not an input that is kept ([E-012](decisions.md)). A re-run creates a new version that points to the old one. Immutable data syncs without conflicts.
+2. **Immutable inputs.** Transcripts and extraction results are written once and never edited. Audio is stored only locally and is not part of sync ([E-014](decisions.md)). A re-run creates a new version that points to the old one. Immutable data syncs without conflicts.
 3. **Derived data is rebuildable.** Directory summaries and timelines are machine-written from the inputs, so they can be regenerated after a sync and need no conflict handling.
 4. **User edits are the only mutable data.** Notes, renames, merges and splits by the user are stored as small change records (who, when, what), not as overwritten rows.
 5. **Change tracking on every table.** `created_at`, `updated_at`, `device_id`, a soft-delete marker (tombstone), and a schema version.
@@ -60,7 +60,7 @@ Sync is a later phase, but it is cheap to prepare for now and expensive to retro
 
 **Proposal:** an own backend for phase 2. Reasons: Android is planned, and a server enables a better processing model. Today the phone must stay awake enough for iOS to grant background time. Once transcripts live on the server, the pipeline can finish overnight without the app, which fits the "feedback later" product idea. Revisit CloudKit if Android is dropped.
 
-Audio is not kept, so it is never synced or backed up. That removes the heaviest and most private data from sync. Sync carries transcripts, labels, summaries and the user's edits.
+Audio stays on the phone, so it is never synced, and we propose excluding it from device backup. That keeps the heaviest and most private data out of sync. Sync carries transcripts, labels, summaries and the user's edits. A second device would get the text but not the original audio.
 
 ## Phases
 

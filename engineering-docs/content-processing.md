@@ -1,6 +1,6 @@
 # Content processing
 
-Status: options, with the conclusion in [conclusions.md](conclusions.md) · Updated: 2026-12-26
+Status: options, with the conclusion in [conclusions.md](conclusions.md) · Updated: 2026-12-27
 
 After transcription, rant has a pile of messy monologue. Processing turns it into the directory: topics, needs, stories and so on that build up over time, with the context kept.
 
@@ -8,9 +8,9 @@ The hard part is not summarising one recording. ChatGPT and Claude already do th
 
 ## 1. Pipeline
 
-Each stage writes its output and can be re-run independently. Raw transcripts are never overwritten. The recording is not kept ([E-012](decisions.md)), so the transcript is the earliest input that can be re-processed.
+Each stage writes its output and can be re-run independently. Raw transcripts are never overwritten. The recording stays on the phone only ([E-014](decisions.md)), so a transcript can be redone, and everything after it can be re-run from the transcript.
 
-1. **Ingest.** Transcribe the audio, then keep the timestamped transcript, immutable, with the engine, model version and per-segment confidence. Delete the audio once the transcript is safely saved.
+1. **Ingest.** Transcribe the audio, then keep the timestamped transcript, immutable, with the engine, model version and per-segment confidence. The audio stays on the device and is never uploaded.
 2. **Clean (view only).** Remove fillers and fix obvious mis-hearings into a readable version. The raw transcript stays.
 3. **Classify automatically.** Label the recording with one or more of the four types: vent, journal/memory/story, brainstorm, plan/decision. Nir's decision ([E-013](decisions.md)): detect the type automatically first, measure accuracy, then decide whether users must tag their own rants. Store the label with a confidence and where it came from (automatic or user). A recording can be mixed, and the user can correct the label, which also builds a labelled set for evaluation. If confidence is low, run a general extraction prompt instead of guessing. The type chooses the extraction prompt in the next step, which is why the types are grouped by "would the analysis be the same".
 4. **Extract.** Per type, produce structured items. Each item carries a pointer to the transcript span it came from.

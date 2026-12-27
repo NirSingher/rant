@@ -1,6 +1,6 @@
 # Engineering docs
 
-Status: living index · Updated: 2026-12-26
+Status: living index · Updated: 2026-12-27
 
 **Start here:** [conclusions.md](conclusions.md) for what we decided and why, then [architecture.md](architecture.md) for how it fits together. Everything decided is logged in [decisions.md](decisions.md).
 
@@ -8,11 +8,11 @@ Status: living index · Updated: 2026-12-26
 
 | Doc | Question it answers | Status | Updated |
 |---|---|---|---|
-| [decisions.md](decisions.md) | What have we decided, and is it confirmed? | Living log | 2026-12-26 |
-| [conclusions.md](conclusions.md) | What is the recommended approach for recording and processing, and what is risky? | Proposed | 2026-12-26 |
-| [architecture.md](architecture.md) | What are the components, the data model, the accounts and sync plan, and the build phases? | Proposed | 2026-12-26 |
-| [capture-and-transcription.md](capture-and-transcription.md) | How do we record quickly on a phone, and how do we turn audio into text? | Options | 2026-12-26 |
-| [content-processing.md](content-processing.md) | How do transcripts become the directory, where do models run, how is it stored? | Options | 2026-12-26 |
+| [decisions.md](decisions.md) | What have we decided, and is it confirmed? | Living log | 2026-12-27 |
+| [conclusions.md](conclusions.md) | What is the recommended approach for recording and processing, and what is risky? | Proposed | 2026-12-27 |
+| [architecture.md](architecture.md) | What are the components, the data model, the accounts and sync plan, and the build phases? | Proposed | 2026-12-27 |
+| [capture-and-transcription.md](capture-and-transcription.md) | How do we record quickly on a phone, and how do we turn audio into text? | Options | 2026-12-27 |
+| [content-processing.md](content-processing.md) | How do transcripts become the directory, where do models run, how is it stored? | Options | 2026-12-27 |
 
 ## Find it by topic
 
@@ -35,7 +35,7 @@ Status: living index · Updated: 2026-12-26
 Product vision, mission and specs live in [product-docs](../product-docs/README.md). The constraints that shape the engineering:
 
 - The iPhone app is the most important surface, and it comes first.
-- Capture is a shortcut that is easy to trigger and records raw audio. It does not need to be interactive. The recording is deleted once its transcript is saved; transcripts and everything derived from them are kept.
+- Capture is a shortcut that is easy to trigger and records raw audio. It does not need to be interactive. The recording stays on the phone only and never goes to the cloud; transcripts and everything derived from them are kept.
 - Processing happens later, not while the user is talking.
 - Four rant types, grouped by whether the analysis would be the same: vent (including therapy prep), journal/memory/story, brainstorm, plan/decision.
 - The product is the directory: topics, needs and stories that build up over time, with the context kept. "Rant turns what you say into context you own."

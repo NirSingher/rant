@@ -1,6 +1,6 @@
 # Engineering decisions
 
-Status: living log · Updated: 2026-12-26
+Status: living log · Updated: 2026-12-27
 
 One row per decision. **Confirmed** means Nir decided it. **Proposed** means it is the current recommendation and nobody has objected. When a decision changes, mark the old row **superseded** and add a new row, so the history stays readable.
 
@@ -17,5 +17,6 @@ One row per decision. **Confirmed** means Nir decided it. **Proposed** means it 
 | E-009 | 2026-12-26 | Data is local-first and sync-ready from the first version (stable IDs, immutable inputs, change tracking). Accounts and sync are built in a later phase. | Confirmed (direction) | [architecture](architecture.md) |
 | E-010 | 2026-12-26 | The first version has a login gate (Sign in with Apple). It authenticates calls to a thin backend that proxies the cloud model, so no model keys ship in the app. | Proposed | [architecture](architecture.md) |
 | E-011 | 2026-12-26 | Processing starts soon after recording when the phone is online, with opportunistic background work and catch-up when the app opens. No promise of a result within minutes. | Proposed | [content-processing](content-processing.md) |
-| E-012 | 2026-12-26 | The recording is not kept. Transcripts, tags, summaries, conclusions and other processed artifacts are kept. Audio is saved to disk in short segments while recording and deleted once its transcript is safely saved (that timing is our reading). Extracted items link to transcript spans. | Confirmed (not keeping audio); timing proposed | [conclusions](conclusions.md), [capture-and-transcription](capture-and-transcription.md) |
+| E-012 | 2026-12-26 | The recording is not kept. Transcripts, tags, summaries, conclusions and other processed artifacts are kept. Audio is saved to disk in short segments while recording and deleted once its transcript is safely saved (that timing is our reading). Extracted items link to transcript spans. | Superseded by E-014 | [conclusions](conclusions.md), [capture-and-transcription](capture-and-transcription.md) |
 | E-013 | 2026-12-26 | Rant type is detected and classified automatically. We measure accuracy, then decide whether users must tag their own rants. | Confirmed | [content-processing](content-processing.md), [conclusions](conclusions.md) |
+| E-014 | 2026-12-27 | Recordings are kept on the phone for now and are never uploaded or stored in the cloud. Transcripts, tags, summaries and conclusions are kept as before. Audio is excluded from device backups and not synced. Cloud transcription is not offered while this holds. | Confirmed (keep audio on device, not cloud); backup exclusion and manual deletion proposed | [conclusions](conclusions.md), [capture-and-transcription](capture-and-transcription.md) |
