@@ -20,9 +20,25 @@ People rant when something is on their mind, which is rarely when someone is rea
 
 ## Mission
 
-**Rant turns what you say into context you own.**
+**Rant gives what you say a shape you can come back to.**
 
-Three commitments follow from it:
+It catches the tidbits, turns abstract thoughts into clear, concrete ones, and connects the dots when you need them.
+
+The tagline used to read "turns what you say into context you own". Nir changed it on 2026-12-27 because "context" is a use of what rant produces, and not what rant does. "Shape" covers what rant does: it finds the sense, the story and the structure in a ramble. Ownership is still a commitment (the third one below), and no longer part of the line.
+
+## What "shape" means
+
+Taking what the person says from loose to solid, in three moves:
+
+1. **Catch the tidbits.** A passing remark, a name, a worry, an idea said once and forgotten.
+2. **Make the abstract concrete.** Vague feelings and half-formed thoughts become clear concepts, and then concrete items with actual mass: a topic, a need, a story, a decision, an action.
+3. **Connect the dots when needed.** The items link to each other and to the words they came from, so that when the person wants an overview, a conclusion or a plan, the connections are already there, "in any way" they need them.
+
+This is the bar the experiments test: [connecting the dots](experiments/connecting-the-dots.md) checks the third move, and [recording length](experiments/recording-length-trials.md) and [classification](experiments/rant-type-classification.md) check whether the first two hold up on real speech.
+
+## Commitments
+
+Three commitments follow from the mission:
 
 1. **Capturing is effortless.** One shortcut, any moment, nothing to set up and nothing to answer.
 2. **What accumulates is organized, traceable and editable.** Every item links back to the person's own words, and the person can correct it.
@@ -78,7 +94,7 @@ Consequences to keep in mind:
 
 Confirmed (P-005): processing is in the cloud first. A transcript is sent to an AI model only with the person's consent. A private on-device mode follows on the same pipeline once it is good enough. The technical reasoning is in [engineering-docs](../engineering-docs/README.md).
 
-The honest consequence is that "context you own" means the directory lives with the person and can leave with them. It does not mean nothing ever leaves the phone. The consent screen has to say this plainly (see [user-flows.md](user-flows.md#flow-1-first-launch)).
+The honest consequence is that "yours" means the directory lives with the person and can leave with them. It does not mean nothing ever leaves the phone. The consent screen has to say this plainly (see [user-flows.md](user-flows.md#flow-1-first-launch)).
 
 ## Two sides: rant now, process later
 

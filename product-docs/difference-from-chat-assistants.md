@@ -33,7 +33,7 @@ So voice capture plus a summary is not an edge. If rant only did this, the answe
 A voice chat answers as you talk. Rant records and gives feedback later, when the person asks. This is the strongest difference and the one assistants are least likely to copy, because it is the opposite of what they are built to do.
 
 ### 2. A directory, not a thread
-The context is a visible, editable structure that grows with every rant. A transcript plus an opaque memory about the user is a different thing: you cannot browse it, correct it, or hand it to someone else.
+The result is a visible, editable structure that grows with every rant. A transcript plus an opaque memory about the user is a different thing: you cannot browse it, correct it, or hand it to someone else.
 
 ### 3. Listen first
 Assistants are tuned to respond and advise. Rant stays quiet unless invited.
