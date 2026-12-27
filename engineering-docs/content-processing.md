@@ -8,7 +8,7 @@ The hard part is not summarising one recording. ChatGPT and Claude already do th
 
 ## 1. Pipeline
 
-Each stage writes its output and can be re-run independently. Raw transcripts are never overwritten. The recording stays on the phone only ([E-014](decisions.md)), so a transcript can be redone, and everything after it can be re-run from the transcript.
+Each stage writes its output and can be re-run independently. Raw transcripts are never overwritten. The recording stays on the phone only and is swept after 24 hours ([E-014](decisions.md), [E-015](decisions.md)), so a transcript can be redone only within that window. Everything after the transcript can be re-run from the transcript at any time.
 
 1. **Ingest.** Transcribe the audio, then keep the timestamped transcript, immutable, with the engine, model version and per-segment confidence. The audio stays on the device and is never uploaded.
 2. **Clean (view only).** Remove fillers and fix obvious mis-hearings into a readable version. The raw transcript stays.

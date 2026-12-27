@@ -10,16 +10,20 @@ These rest on this reading of "processing could be done offline": **processing i
 
 ## Decisions
 
-### 1. Audio stays on the phone, never in the cloud; transcripts and artifacts are kept
+### 1. Audio stays on the phone for 24 hours, never in our cloud; transcripts and artifacts are kept
 **Updated 2026-12-27 after Nir's decision.** History: on 2026-12-26 Nir said the recording should not be kept ([E-012](decisions.md)). On 2026-12-27 he changed it: keep the audio on the local device for now, but not in the cloud ([E-014](decisions.md)). Transcripts, tags, summaries, conclusions and other processed artifacts are kept as before. The original proposal to keep audio as the source of truth ([E-001](decisions.md)) was superseded in between.
 
-Record in short segments straight to disk and never block recording on anything else. Keep the audio on the device only.
+**Nir added on 2026-12-27:** a daily sweep removes recordings more than 24 hours old from the phone ([E-015](decisions.md)). So the audio is a short-lived working copy, and the transcript is again the lasting source of truth.
+
+Record in short segments straight to disk and never block recording on anything else. Keep the audio on the device only, for up to 24 hours.
 
 What this means:
 - Audio is never uploaded to, synced through or stored on our servers. Nir confirmed that the user's own iCloud device backup carrying it is fine: that is the user's cloud, not ours. So audio is not excluded from device backup, and it can survive a lost phone.
-- A transcript can be redone with a better engine, and processing can be re-run, so the first transcription need not be perfect.
+- A transcript can be redone with a better engine only within the 24-hour window. After the sweep it cannot, so the first transcription has to be good. Processing (extract, merge, synthesise) can always be re-run from the transcript. Store per-segment confidence and let the user correct text.
+- A recording over 24 hours old with no saved transcript is not covered by Nir's instruction. We propose the sweep only removes audio whose transcript is saved and complete, and keeps the rest, retries, and warns the user (open question 7).
 - Extracted items link to transcript spans, and to audio moments where useful.
-- The user needs a way to see how much space recordings use and to delete them. "For now" suggests this may change, so keep audio storage behind one component that can be changed later.
+- Storage stays small, since at most about a day of audio is on the phone. A heavy user at 30 minutes a day holds under 10 MB. The user can still delete a recording early. Keep audio storage and the sweep behind one component, in case the retention rule changes.
+- The sweep cannot be guaranteed daily on iOS, because background time is granted by the system. Run it at app launch and in an opportunistic background task, so recordings are removed "at least" 24 hours after they were made, and usually soon after.
 - Cloud transcription cannot be offered while this holds, because it sends audio to a vendor. Transcripts still go to the cloud model for processing, which Nir confirmed ([E-006](decisions.md)).
 
 ### 2. Transcription is deferred and sits behind one `Transcriber` interface
@@ -29,7 +33,7 @@ Each result records which engine and model produced it, so engines can change wi
 - **First version (iPhone, English):** Apple's `SpeechAnalyzer`, which needs iOS 26 or later. Free, private, fast, no duration cap.
 - **Later:** a Whisper-family model on the device (English-only weights are smaller and more accurate for English) as a fallback for older iPhones, and the main engine on Android, with voice-activity detection ahead of it.
 - **Cloud batch transcription:** not offered while audio must stay off the cloud ([E-014](decisions.md)). If that changes, it would be off by default, with a vendor on no-training and short-retention terms. At today's listed prices a heavy user costs roughly $0.60 to $5 a month.
-- Why on-device first: rants are emotional and the product promise is context you own. The accuracy risk is real but is checked by the evaluation below, and because audio is kept on the device, upgrading the engine later and re-transcribing is possible.
+- Why on-device first: rants are emotional and the product promise is context you own. The accuracy risk is real but is checked by the evaluation below, and because audio is deleted after 24 hours, re-transcribing with a better engine is possible only within that window.
 
 ### 4. Processing is a staged, re-runnable pipeline
 Ingest, clean, classify (four types, detected automatically, see [E-013](decisions.md)), extract per type, merge into the directory, then periodic synthesis. Raw inputs are never overwritten, and each stage records its model and prompt version. See [content-processing.md](content-processing.md).
@@ -68,8 +72,9 @@ Opportunistic background work (charging or Wi-Fi), plus catch-up on app open. Do
 | Android microphone foreground service from a Quick Settings tile (later phase) | New background-start limits on recent Android versions (unverified) | Prototype when Android is planned |
 | On-device accuracy on real rants | Public benchmarks use clean read speech | The evaluation below |
 | Whisper hallucinations on long silences | Rants have pauses | Voice-activity detection plus checks in the evaluation |
-| Audio on the phone is lost with the phone | Audio is local only on our side ([E-014](decisions.md)) | The user's iCloud device backup covers it, and transcripts and artifacts are kept in the account later |
-| Local storage grows | About 7 GB a year at 30 minutes a day (rough estimate) | Storage screen and user deletion |
+| Audio is lost with the phone, or not yet transcribed | Audio is local only on our side and swept after 24 hours ([E-014](decisions.md), [E-015](decisions.md)) | Transcripts are kept and later synced, so the directory survives. Only the last day of audio is at risk. iCloud device backup may hold it, but is not relied on |
+| A bad transcript cannot be redone after 24 hours | The sweep removes the audio ([E-015](decisions.md)) | Coverage check, confidence scores, user correction, and an engine chosen by the evaluation |
+| Recording not transcribed within 24 hours | Nir's rule does not say what to do | Keep it until transcribed, retry, and warn the user (proposal, open question 7) |
 | Automatic classification may be wrong | Wrong type means the wrong extraction prompt | The classification evaluation below decides whether users must tag |
 | Apple on-device model context size on current devices | Determines how much chunking the on-device steps need | Read `contextSize` on a test device |
 | Cloud pricing and terms | Prices above come from an aggregator and move often | Check vendor pages and data-retention terms when choosing a vendor |
@@ -82,6 +87,7 @@ Opportunistic background work (charging or Wi-Fi), plus catch-up on app open. Do
 4. ~~Account and sync in the first version?~~ Answered: a login gate now, sync designed in and built later. See [architecture.md](architecture.md).
 5. ~~Is iOS 26 as the minimum acceptable?~~ Answered: yes.
 6. ~~Is iCloud device backup of the audio acceptable?~~ Answered: yes, it is the user's cloud. Never our cloud.
+7. **What happens to a recording more than 24 hours old with no saved transcript?** Our recommendation: do not delete it until its transcript is saved; retry, and show the user a warning. The alternative is deleting it anyway, which loses a rant.
 
 ## Next step: a small evaluation before building
 
