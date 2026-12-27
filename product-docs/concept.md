@@ -20,15 +20,15 @@ People rant when something is on their mind, which is rarely when someone is rea
 
 ## Mission
 
-**Rant gives what you say a shape you can come back to.**
+**Rant away, rant will pick up the threads.**
 
 It catches the tidbits, turns abstract thoughts into clear, concrete ones, and connects the dots when you need them.
 
-The tagline used to read "turns what you say into context you own". Nir changed it on 2026-12-27 because "context" is a use of what rant produces, and not what rant does. "Shape" covers what rant does: it finds the sense, the story and the structure in a ramble. Ownership is still a commitment (the third one below), and no longer part of the line.
+The tagline has changed twice. It first read "turns what you say into context you own". Nir dropped that on 2026-12-27 because "context" is a use of what rant produces and not what rant does. A second version, "gives what you say a shape you can come back to", was replaced the same day by the current line. The line says two things: the person can ramble freely (and on their own days), and rant does the work of finding and keeping the threads. Ownership is still a commitment (the third one below), though it is no longer part of the line.
 
-## What "shape" means
+## Picking up the threads
 
-Taking what the person says from loose to solid, in three moves:
+What "picking up the threads" means in practice: taking what the person says from loose to solid, in three moves:
 
 1. **Catch the tidbits.** A passing remark, a name, a worry, an idea said once and forgotten.
 2. **Make the abstract concrete.** Vague feelings and half-formed thoughts become clear concepts, and then concrete items with actual mass: a topic, a need, a story, a decision, an action.
