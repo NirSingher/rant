@@ -35,6 +35,7 @@ Find a product doc by what you want to know. For the list of docs with their sta
 | What rant keeps and what it deletes | [concept.md](concept.md#what-rant-keeps) |
 | What happens to the audio, including the daily sweep | [concept.md](concept.md#what-rant-keeps) and decisions P-020 to P-022 in [decisions.md](decisions.md) |
 | Where processing runs and what leaves the phone | [concept.md](concept.md#where-processing-runs) |
+| What "offline" means, and what happens with no connection | [concept.md](concept.md#not-in-real-time) |
 
 ## Decisions
 

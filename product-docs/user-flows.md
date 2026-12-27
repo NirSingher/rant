@@ -9,7 +9,7 @@ The simple paths a person takes through the first version, written from the pers
 ```mermaid
 flowchart LR
     A[First launch: sign in, consent] --> B[Capture: one press, talk, stop]
-    B --> C[Saved on phone, status: waiting]
+    B --> C[Saved on phone, queued until processing can run]
     C --> D[Processing later: transcribe, classify, extract, merge]
     D --> E[Directory grows]
     E --> F[Browse, correct, ask for perspective]
@@ -41,7 +41,7 @@ The loop is the product. Capture is the part the person does every day. Everythi
 2. Recording starts. A clear indicator shows it is recording, with a timer. Nothing speaks back.
 3. The person talks, as long as they like.
 4. They press the same button again, or stop in the app. A short confirmation appears: "Saved. Rant will sort it later."
-5. The recording appears in the list with a status: **waiting**.
+5. The recording appears in the list with a status: **waiting**. None of this needs a connection. A rant recorded on a plane or in a tunnel is saved the same way and queued (P-026).
 
 **What can go wrong, and what rant does:**
 - The phone cannot start recording from the lock screen. Rant shows a notification that opens the app ready to record, and the experiment [action-button-capture](experiments/action-button-capture.md) measures how often this happens.
@@ -55,12 +55,12 @@ The person is never asked to name, label or categorize anything at this point.
 
 **Goal:** turn each recording into entries in the directory with no work from the person.
 
-1. When conditions allow (soon after recording if online, otherwise charging or Wi-Fi, otherwise next app open), rant transcribes the recording.
+1. The recording is transcribed on the phone, which needs no connection. The rest of processing (below) needs one, so when the phone is offline the recording stays queued, and it is processed when a connection is available (soon after recording if online, otherwise when charging or on Wi-Fi, otherwise at next app open).
 2. Rant detects the rant type automatically (the person does not tag it), extracts topics, needs, stories and decisions for that type, and merges them into the directory (the pipeline is in [engineering-docs](../engineering-docs/README.md)).
 3. The audio stays on the phone until the daily sweep removes recordings older than 24 hours (P-020, P-021). The recording's status moves from **waiting** to **transcribed** to **done**. Optionally a quiet notification says "Rant sorted 3 recordings", with no content in it.
 
 **What can go wrong:**
-- No network or consent not given. Status stays **waiting**, with the reason shown.
+- No connection or consent not given. Status stays **queued**, with the reason shown ("waiting for a connection" or "waiting for your permission"). The recording is processed when the reason goes away. Because the transcript is saved first, the daily sweep can remove old audio without losing the rant (P-021, P-022).
 - Processing fails. Status shows **needs retry** and rant retries later. The audio is still on the phone while it is under 24 hours old, so a failure can be retried. If a recording over 24 hours old still has no saved transcript, the sweep skips it (P-022), transcription keeps retrying, and the person sees a warning on that recording, for example "This rant is not transcribed yet. It is kept on your phone until it is." The wording is a draft.
 - A recording was classified wrongly. The person can change its type (Flow 5). How often this happens is what the [classification experiment](experiments/rant-type-classification.md) measures.
 

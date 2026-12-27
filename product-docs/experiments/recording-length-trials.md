@@ -62,7 +62,7 @@ Proposed thresholds, not agreed. Cost needs real vendor prices at the time of th
 | Recall of planted facts | 90% or more overall, and no third more than 10 points below the best third | 75% to 90% | under 75%, or a clear "lost in the middle" gap |
 | Items without a supporting passage | 5% or fewer | 5% to 15% | over 15% |
 | Wrong merges | None in the set | 1 to 2 | 3 or more |
-| Time to done for a 30-minute rant | 10 minutes or less when online | 10 to 30 minutes | over 30 minutes |
+| Time to done for a 30-minute rant | 10 minutes or less once the phone is online and the recording is at the front of the queue | 10 to 30 minutes | over 30 minutes |
 | Cost of a heavy user for a month | At most the price we would be willing to charge for it (to be set, for example under a small fraction of a subscription price) | Within 2 times that | Over 2 times |
 
 Audio never goes to rant's cloud (P-020) and is gone after a day (P-021), so the on-device engine has to be right the first time. If only the cloud engine passes, that is a conflict with P-020 to take back to Nir, not a change to make quietly.

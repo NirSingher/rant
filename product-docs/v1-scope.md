@@ -21,6 +21,7 @@ What the first version includes and what it leaves out on purpose. The aim is th
 | Login gate | The app asks the person to sign in before use. See below. | [Flow 1](user-flows.md#flow-1-first-launch) |
 | Consent | A plain-language screen before any transcript is sent to a cloud model. Declining still allows recording. | [Flow 1](user-flows.md#flow-1-first-launch) |
 | Capture | One-press recording from the Action Button, a Lock Screen control, and an in-app button. Audio saved on the phone straight away, removed by the daily sweep after 24 hours. | [Flow 2](user-flows.md#flow-2-capture-a-rant) |
+| Recording without a connection | Recording always works with no connection. The recording waits in a queue and is processed when the phone is online (P-026). The person sees which recordings are queued. | [Flow 2](user-flows.md#flow-2-capture-a-rant) |
 | Processing | Transcription, then automatic classification into the four types (P-017), extraction, and merge into the directory, run after the recording. | [Flow 3](user-flows.md#flow-3-processing-happens-later) |
 | Directory | A browsable list of topics, needs and stories. Each item opens to the person's own words from the transcript, with the audio to play while it still exists (about a day). | [Flow 4](user-flows.md#flow-4-browse-the-directory) |
 | Correction | The person can rename, merge, move or delete items, and change a rant's type. | [Flow 5](user-flows.md#flow-5-correct-the-directory) |
@@ -50,7 +51,7 @@ Proposed (P-013), because the confirmed decision does not say what the gate talk
 
 - The gate uses a real sign-in provider, so that the identity created now is the one sync attaches to later. Sign in with Apple is the natural choice on iPhone.
 - In v1 the gate identifies the person to the app. The directory itself stays on the phone, so there is no person data on a rant server yet.
-- The gate must not block recording on a missing network once the person has signed in once. A rant must never be lost because sign-in is slow.
+- The first sign-in needs a connection. After that, the gate must not block recording on a missing network, so that a rant is never lost because sign-in is slow or the phone is offline.
 
 Open: the sign-in provider, and whether the gate should appear before the first recording or after it. The proposal is before, because that is what "gate" means and because it keeps the first-launch flow short.
 

@@ -18,6 +18,14 @@ The time you want to rant is not the time you want feedback.
 
 People rant when something is on their mind, which is rarely when someone is ready to respond. A therapy hour forces speaking and feedback into one fixed slot. A voice chat with an assistant forces them into one conversation. Rant separates them: capture at any moment with no one answering, then ask for perspective when you are ready for it.
 
+## Not in real time
+
+Whenever these docs say processing happens "offline" or "later", they mean **not in real time**: rant does not respond while the person is speaking (P-026, confirmed).
+
+- **Recording needs no connection.** The person can record anywhere, at any time.
+- **Processing assumes a connection.** Sorting a rant into the directory happens when the phone is online. A recording made without a connection waits in a queue and is processed when it can be.
+- **Nothing in the first version works as a fully disconnected mode.** A private on-device mode is planned later (P-005), but the first version does not rely on it.
+
 ## Mission
 
 **Rant away, rant will pick up the threads.**
