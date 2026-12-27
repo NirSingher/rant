@@ -7,7 +7,7 @@ What the first version includes and what it leaves out on purpose. The aim is th
 ## Confirmed constraints
 
 - **iPhone first** (P-003), on **iOS 26 or later** (P-016). No Android in the first version.
-- **Rant keeps transcripts and derived items** (P-018). **Audio stays on the person's device for now and never goes to rant's cloud** (P-020). The person's own iCloud device backup may include it.
+- **Rant keeps transcripts and derived items** (P-018). **Audio never goes to rant's cloud** (P-020). A daily sweep removes recordings more than 24 hours old from the phone (P-021). The person's own iCloud device backup may include the audio.
 - **English only** (P-004). Transcription, processing and the interface are English.
 - **Mobile is the main surface** (P-002).
 - **Cloud processing with consent first** (P-005), on-device mode later.
@@ -20,9 +20,9 @@ What the first version includes and what it leaves out on purpose. The aim is th
 |---|---|---|
 | Login gate | The app asks the person to sign in before use. See below. | [Flow 1](user-flows.md#flow-1-first-launch) |
 | Consent | A plain-language screen before any transcript is sent to a cloud model. Declining still allows recording. | [Flow 1](user-flows.md#flow-1-first-launch) |
-| Capture | One-press recording from the Action Button, a Lock Screen control, and an in-app button. Audio saved on the phone straight away and kept there. | [Flow 2](user-flows.md#flow-2-capture-a-rant) |
+| Capture | One-press recording from the Action Button, a Lock Screen control, and an in-app button. Audio saved on the phone straight away, removed by the daily sweep after 24 hours. | [Flow 2](user-flows.md#flow-2-capture-a-rant) |
 | Processing | Transcription, then automatic classification into the four types (P-017), extraction, and merge into the directory, run after the recording. | [Flow 3](user-flows.md#flow-3-processing-happens-later) |
-| Directory | A browsable list of topics, needs and stories. Each item opens to the person's own words from the transcript, with the audio to play. | [Flow 4](user-flows.md#flow-4-browse-the-directory) |
+| Directory | A browsable list of topics, needs and stories. Each item opens to the person's own words from the transcript, with the audio to play while it still exists (about a day). | [Flow 4](user-flows.md#flow-4-browse-the-directory) |
 | Correction | The person can rename, merge, move or delete items, and change a rant's type. | [Flow 5](user-flows.md#flow-5-correct-the-directory) |
 | Reflection on request | A button that asks rant for perspective on a topic or on a period. Never automatic. | [Flow 6](user-flows.md#flow-6-ask-for-perspective) |
 | Export and delete | Export the directory as Markdown and delete everything. Included if P-012 is confirmed. | [Flow 7](user-flows.md#flow-7-export-and-delete) |
@@ -61,4 +61,4 @@ v1 is useful when all of these hold. These are proposals, and the experiments gi
 2. A recording of up to the longest length we support is transcribed and processed correctly. ([experiment](experiments/recording-length-trials.md))
 3. After a few weeks of use, the directory shows connections the person agrees with and did not already see. ([experiment](experiments/connecting-the-dots.md))
 4. Rant detects the type of a rant correctly often enough that the person does not need to tag it. ([experiment](experiments/rant-type-classification.md))
-5. The person never loses a rant: the audio is on the phone, and a failed transcription can be retried.
+5. The person never loses a rant: the transcript is saved before the audio is swept, and a failed transcription can be retried while the audio exists. (What happens when it is not saved in time is open.)

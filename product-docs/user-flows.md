@@ -25,7 +25,7 @@ The loop is the product. Capture is the part the person does every day. Everythi
 1. The person opens rant. A short screen says what it does in one line: "Say it out loud. Rant keeps it, sorts it, and gives it back when you ask."
 2. **Login gate:** sign in (proposed: Sign in with Apple, see [v1-scope.md](v1-scope.md#the-login-gate)).
 3. **Microphone permission** is requested with a reason: "To record what you say."
-4. **Consent screen**, in plain language: "To sort your rants, rant sends the text of what you say to an AI model. Your voice recordings stay on your phone and are never sent to us. (Your own iCloud backup may include them, if you have it on.) We never train models on your words. You can turn this off and still record." Buttons: Allow, Not now. (The sentence about training is proposal P-011 and must be confirmed before it appears.)
+4. **Consent screen**, in plain language: "To sort your rants, rant sends the text of what you say to an AI model. Your voice recordings stay on your phone, are deleted after a day, and are never sent to us. (Your own iCloud backup may include them, if you have it on.) We never train models on your words. You can turn this off and still record." Buttons: Allow, Not now. (The sentence about training is proposal P-011 and must be confirmed before it appears.)
 5. The person lands on the record screen with the shortcut instructions: "Set your Action Button to rant" and a link to do it.
 
 **What can go wrong:**
@@ -57,11 +57,11 @@ The person is never asked to name, label or categorize anything at this point.
 
 1. When conditions allow (soon after recording if online, otherwise charging or Wi-Fi, otherwise next app open), rant transcribes the recording.
 2. Rant detects the rant type automatically (the person does not tag it), extracts topics, needs, stories and decisions for that type, and merges them into the directory (the pipeline is in [engineering-docs](../engineering-docs/README.md)).
-3. The audio stays on the phone (P-020). The recording's status moves from **waiting** to **transcribed** to **done**. Optionally a quiet notification says "Rant sorted 3 recordings", with no content in it.
+3. The audio stays on the phone until the daily sweep removes recordings older than 24 hours (P-020, P-021). The recording's status moves from **waiting** to **transcribed** to **done**. Optionally a quiet notification says "Rant sorted 3 recordings", with no content in it.
 
 **What can go wrong:**
 - No network or consent not given. Status stays **waiting**, with the reason shown.
-- Processing fails. Status shows **needs retry** and rant retries later. The audio is still on the phone, so a failure does not lose the rant.
+- Processing fails. Status shows **needs retry** and rant retries later. The audio is still on the phone while it is under 24 hours old, so a failure can be retried. If the sweep reaches a recording with no saved transcript, what happens is an open question in [decisions.md](decisions.md#open-questions).
 - A recording was classified wrongly. The person can change its type (Flow 5). How often this happens is what the [classification experiment](experiments/rant-type-classification.md) measures.
 
 ## Flow 4: Browse the directory
@@ -70,7 +70,7 @@ The person is never asked to name, label or categorize anything at this point.
 
 1. The person opens the directory. The first view lists topics, needs and stories, newest and most frequent first, with the type filter.
 2. They open an item, for example "Worried about the job change". It shows a short summary, how often it came up, and a timeline of the rants it came from.
-3. Under the summary they see **their own words**, each passage marked with the date. A play button plays the matching audio from the phone. Anything the AI inferred is shown differently from what the person said.
+3. Under the summary they see **their own words**, each passage marked with the date. A play button plays the matching audio from the phone, but only for recordings under 24 hours old. Older passages show the transcript only. Anything the AI inferred is shown differently from what the person said.
 4. They can follow a link from one item to a related item, for example from a topic to the need underneath it.
 
 **What can go wrong:**
@@ -101,8 +101,8 @@ Rant never sends a reflection unprompted in v1.
 
 Proposed (P-012), included in v1 only if Nir confirms it.
 
-1. In Settings the person taps **Export**. Rant produces a folder of Markdown files (transcripts, tags, summaries and the directory) and, if the person chooses, the audio, and opens the share sheet.
-2. In Settings the person taps **Delete everything**, confirms, and rant deletes the audio, transcripts and the directory from the phone and from anywhere rant sent them (see the open question on retention in [decisions.md](decisions.md#open-questions)).
+1. In Settings the person taps **Export**. Rant produces a folder of Markdown files (transcripts, tags, summaries and the directory) and opens the share sheet.
+2. In Settings the person taps **Delete everything**, confirms, and rant deletes any remaining audio, the transcripts and the directory from the phone and from anywhere rant sent them (see the open question on retention in [decisions.md](decisions.md#open-questions)).
 
 ## Flows left out of v1
 

@@ -60,16 +60,19 @@ Confirmed (P-017): rant detects and classifies the type automatically, so captur
 ## What rant keeps
 
 Confirmed (P-018): rant keeps the transcript and everything produced from a rant after it is recorded: its type tag, summaries, conclusions, and the topics, needs and stories in the directory. 
-Confirmed (P-020): **the recording stays on the person's device for now, and never goes to rant's cloud or to an AI service.** The person's own iCloud device backup is fine: that is their cloud, not ours. Only the transcript can be sent to rant's processing, and only with the person's consent. Nir first said the recording should not be kept at all, then changed this on 2026-12-27 to keep it locally for now. How long it is kept in the end is open.
+Confirmed (P-020): **the recording stays on the person's device for now, and never goes to rant's cloud or to an AI service.** The person's own iCloud device backup is fine: that is their cloud, not ours. Only the transcript can be sent to rant's processing, and only with the person's consent. Nir first said the recording should not be kept at all, then changed this on 2026-12-27 to keep it locally for now.
 
-Every item in the directory links to a passage of the transcript, and the person can play the matching audio from the phone.
+Confirmed (P-021): **a daily sweep removes recordings more than 24 hours old from the phone.** So the audio is a short-lived working copy. The transcript and everything derived from it are the lasting record. Because the sweep runs once a day, a recording lives between 24 and 48 hours in practice, unless the sweep is also run when the app opens (a proposal, since iOS does not guarantee a daily background job). Open: what the sweep does with a recording over 24 hours old that has no saved transcript yet.
+
+Every item in the directory links to a passage of the transcript. The matching audio can be played only while it still exists, in the first day or so after the rant.
 
 Consequences to keep in mind:
 
 - **Transcription has to run on the phone.** Audio never goes to rant's cloud, so the cloud transcription option in [engineering-docs](../engineering-docs/README.md) is ruled out for now. Apple's on-device speech engine on iOS 26 fits. The [length trials](experiments/recording-length-trials.md) check that its accuracy is good enough.
-- **Transcripts can be redone** later with a better engine, because the audio is still there.
-- **Audio takes space.** Long recordings add up on the phone, which is why the "for now" matters. Keeping it forever would need storage controls.
-- **The privacy line is simple and honest:** your voice is never sent to us. It stays on your phone (and in your own iCloud backup, if you have one), and only the text is sent, with your consent. Avoid wording like "never leaves your phone", which would be untrue because of the backup.
+- **The transcript has to be right the first time.** After the sweep there is no audio to redo it from, so a transcript can be re-run with a better engine only within the first day. The [length trials](experiments/recording-length-trials.md) measure whether it is good enough.
+- **The person gets a window to check.** For about a day they can replay a passage and compare it with the transcript, then the audio goes.
+- **Audio does not pile up on the phone.** Long recordings no longer need storage controls.
+- **The privacy line is simple and honest:** your voice is never sent to us. It stays on your phone for about a day, and in your own iCloud backup if you have one, and only the text is sent, with your consent. Avoid wording like "never leaves your phone", which would be untrue because of the backup.
 
 ## Where processing runs
 
