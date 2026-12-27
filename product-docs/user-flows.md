@@ -25,7 +25,7 @@ The loop is the product. Capture is the part the person does every day. Everythi
 1. The person opens rant. A short screen says what it does in one line: "Say it out loud. Rant keeps it, sorts it, and gives it back when you ask."
 2. **Login gate:** sign in (proposed: Sign in with Apple, see [v1-scope.md](v1-scope.md#the-login-gate)).
 3. **Microphone permission** is requested with a reason: "To record what you say."
-4. **Consent screen**, in plain language: "To sort your rants, rant sends the text of what you say to an AI model. Your voice recordings stay on your phone and are never uploaded. We never train models on your words. You can turn this off and still record." Buttons: Allow, Not now. (The sentence about training is proposal P-011 and must be confirmed before it appears.)
+4. **Consent screen**, in plain language: "To sort your rants, rant sends the text of what you say to an AI model. Your voice recordings stay on your phone and are never sent to us. (Your own iCloud backup may include them, if you have it on.) We never train models on your words. You can turn this off and still record." Buttons: Allow, Not now. (The sentence about training is proposal P-011 and must be confirmed before it appears.)
 5. The person lands on the record screen with the shortcut instructions: "Set your Action Button to rant" and a link to do it.
 
 **What can go wrong:**

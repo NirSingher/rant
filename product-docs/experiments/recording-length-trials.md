@@ -65,7 +65,7 @@ Proposed thresholds, not agreed. Cost needs real vendor prices at the time of th
 | Time to done for a 30-minute rant | 10 minutes or less when online | 10 to 30 minutes | over 30 minutes |
 | Cost of a heavy user for a month | At most the price we would be willing to charge for it (to be set, for example under a small fraction of a subscription price) | Within 2 times that | Over 2 times |
 
-Audio never goes to the cloud (P-020), so the on-device engine is the one that has to pass. If only the cloud engine passes, that is a conflict with P-020 to take back to Nir, not a change to make quietly.
+Audio never goes to rant's cloud (P-020), so the on-device engine is the one that has to pass. If only the cloud engine passes, that is a conflict with P-020 to take back to Nir, not a change to make quietly.
 
 The pass line is applied to the length where the result holds, which gives the answer, not a single yes or no: "rant works well up to 30 minutes in one piece, and needs chunking beyond that".
 
@@ -73,7 +73,7 @@ The pass line is applied to the length where the result holds, which gives the a
 
 - **Pass up to some length L:** set the maximum single-piece length to L. Longer recordings are split automatically. Record L in [v1-scope.md](../v1-scope.md) and the stop-after-maximum rule in [Flow 2](../user-flows.md#flow-2-capture-a-rant).
 - **Chunking beats whole-transcript on recall or faithfulness:** make chunking the default and note it as an engineering decision.
-- **Cloud transcription is much better than on-device:** audio is kept off the cloud (P-020), so this is a conflict to raise with Nir, along with the options: a better on-device engine, correcting transcripts afterwards from context, or a consented exception.
+- **Cloud transcription is much better than on-device:** audio is kept off rant's cloud (P-020), so this is a conflict to raise with Nir, along with the options: a better on-device engine, correcting transcripts afterwards from context, or a consented exception.
 - **Fail even at 5 minutes:** processing quality is not good enough to build on. Change the model, the prompt or the approach before building more.
 - **Cost fails:** consider cheaper models for early stages, on-device steps (the private mode), or a limit on recording length per day.
 

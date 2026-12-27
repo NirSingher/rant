@@ -7,7 +7,7 @@ What the first version includes and what it leaves out on purpose. The aim is th
 ## Confirmed constraints
 
 - **iPhone first** (P-003), on **iOS 26 or later** (P-016). No Android in the first version.
-- **Rant keeps transcripts and derived items** (P-018). **Audio stays on the phone for now and never goes to the cloud** (P-020).
+- **Rant keeps transcripts and derived items** (P-018). **Audio stays on the person's device for now and never goes to rant's cloud** (P-020). The person's own iCloud device backup may include it.
 - **English only** (P-004). Transcription, processing and the interface are English.
 - **Mobile is the main surface** (P-002).
 - **Cloud processing with consent first** (P-005), on-device mode later.

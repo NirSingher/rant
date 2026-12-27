@@ -60,16 +60,16 @@ Confirmed (P-017): rant detects and classifies the type automatically, so captur
 ## What rant keeps
 
 Confirmed (P-018): rant keeps the transcript and everything produced from a rant after it is recorded: its type tag, summaries, conclusions, and the topics, needs and stories in the directory. 
-Confirmed (P-020): **the recording stays on the phone for now, and never goes to the cloud.** Only the transcript can leave the phone, and only with the person's consent. Nir first said the recording should not be kept at all, then changed this on 2026-12-27 to keep it locally for now. How long it is kept in the end is open.
+Confirmed (P-020): **the recording stays on the person's device for now, and never goes to rant's cloud or to an AI service.** The person's own iCloud device backup is fine: that is their cloud, not ours. Only the transcript can be sent to rant's processing, and only with the person's consent. Nir first said the recording should not be kept at all, then changed this on 2026-12-27 to keep it locally for now. How long it is kept in the end is open.
 
 Every item in the directory links to a passage of the transcript, and the person can play the matching audio from the phone.
 
 Consequences to keep in mind:
 
-- **Transcription has to run on the phone.** Audio never goes to the cloud, so the cloud transcription option in [engineering-docs](../engineering-docs/README.md) is ruled out for now. Apple's on-device speech engine on iOS 26 fits. The [length trials](experiments/recording-length-trials.md) check that its accuracy is good enough.
+- **Transcription has to run on the phone.** Audio never goes to rant's cloud, so the cloud transcription option in [engineering-docs](../engineering-docs/README.md) is ruled out for now. Apple's on-device speech engine on iOS 26 fits. The [length trials](experiments/recording-length-trials.md) check that its accuracy is good enough.
 - **Transcripts can be redone** later with a better engine, because the audio is still there.
 - **Audio takes space.** Long recordings add up on the phone, which is why the "for now" matters. Keeping it forever would need storage controls.
-- **The privacy line is simple and honest:** your voice stays on your phone, and only the text is sent, with your consent.
+- **The privacy line is simple and honest:** your voice is never sent to us. It stays on your phone (and in your own iCloud backup, if you have one), and only the text is sent, with your consent. Avoid wording like "never leaves your phone", which would be untrue because of the backup.
 
 ## Where processing runs
 
