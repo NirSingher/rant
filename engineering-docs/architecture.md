@@ -62,6 +62,20 @@ Sync is a later phase, but it is cheap to prepare for now and expensive to retro
 
 Audio stays on the phone, so it is never synced through our servers. The user's own iCloud device backup may include it, which Nir confirmed is fine. That keeps the heaviest and most private data out of sync. Sync carries transcripts, labels, summaries and the user's edits. A second device would get the text but not the original audio, which is gone from the phone after 24 hours anyway ([E-015](decisions.md)).
 
+## Extension point: workflows over rant artifacts
+
+Nir wants two modes of use: rant on some days, and on other days process everything that was said into conclusions, action items and more. He also wants to be able to add a further side later, where the artifacts of rants feed another process, workflow or product use case. We do not know what those will be, so the design only has to keep the door open.
+
+The rule: **everything the pipeline produces is a stored, typed artifact, and anything that consumes artifacts goes through one boundary.**
+
+- **Artifacts** are transcripts, labels, extracted items, entity summaries and timelines, digests. Each has a stable ID, a type, a version, the model and prompt that made it, and links back to the transcript spans it came from ([data model rules](#data-model-sync-ready-from-day-one)).
+- **A workflow** reads a selection of artifacts (by time range, topic, rant type or entity) and writes new artifacts. Examples: a weekly digest, "conclusions and action items from the last two weeks", a story arc, a therapist brief, a plan with pruned branches.
+- **The pipeline's own synthesis stage is the first workflow**, not a special case. It runs on demand or on a schedule the user sets, so "process when I am up to it" needs nothing extra.
+- **Workflows use the same model proxy and the same local store.** A new workflow is a prompt, a selection query and an output type, not a new subsystem.
+- **Outside consumers come later.** Because artifacts are plain, typed and exportable (Markdown view, JSON export), another product could read them without access to the app's internals. Do not design a public API now. Only keep artifacts self-describing and workflows behind one interface.
+
+This costs little now: artifact types and a selection query in the local database, and synthesis written as a workflow. It avoids rewriting the pipeline when the first new use case arrives.
+
 ## Phases
 
 | Phase | Goal | Contents |

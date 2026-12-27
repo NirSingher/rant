@@ -14,6 +14,7 @@ A lookup from topic to the section that covers it. For the list of docs, see [RE
 | How the directory is stored, Markdown vs database | [content-processing.md](content-processing.md#4-how-the-directory-is-stored) |
 | Login, backend, model proxy | [architecture.md](architecture.md#components) |
 | Sync, multi-device, Android | [architecture.md](architecture.md#accounts-and-sync-phase-2-designed-now-built-later) |
+| Workflows and future uses of rant artifacts | [architecture.md](architecture.md#extension-point-workflows-over-rant-artifacts) |
 | Build order and spikes | [architecture.md](architecture.md#phases) |
 | Risks and unverified claims | [conclusions.md](conclusions.md#risks-and-unverified-items) |
 | Open questions | [conclusions.md](conclusions.md#open-questions-for-nir) |

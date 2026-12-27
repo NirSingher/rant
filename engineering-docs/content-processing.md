@@ -19,7 +19,7 @@ Each stage writes its output and can be re-run independently. Raw transcripts ar
    - Brainstorm: ideas, connections between ideas, open questions, favourites.
    - Plan/decision: options, criteria, constraints, decisions made, next steps, what was dropped.
 5. **Merge into the directory.** Match extracted items to existing topics, needs, people and stories. Create new ones where nothing matches. Update each entity's summary and add this recording to its timeline.
-6. **Synthesise (periodic or on demand).** Weekly digest, "what keeps coming up", a story arc, branches that look abandoned and could be pruned, a brief to take to a therapist.
+6. **Synthesise (on demand or on a schedule the user sets).** This is the first "workflow" over stored artifacts, see [architecture.md](architecture.md#extension-point-workflows-over-rant-artifacts). Weekly digest, "what keeps coming up", a story arc, branches that look abandoned and could be pruned, a brief to take to a therapist.
 
 Stages 1 to 5 run per recording. Stage 6 runs on a schedule or when the user asks. This is where the "feedback later" value is delivered, and it is the stage that most needs a strong model.
 
