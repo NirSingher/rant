@@ -9,6 +9,7 @@ Find a product doc by what you want to know. For the list of docs with their sta
 | I want to know... | Go to |
 |---|---|
 | The one-sentence mission | [concept.md](concept.md#mission) |
+| What "shape" means in the mission | [concept.md](concept.md#what-shape-means) |
 | The use cases | [concept.md](concept.md#rant-types), and the [root README](../README.md#use-cases) |
 | The four rant types | [concept.md](concept.md#rant-types) |
 | Why not just use ChatGPT or Claude | [difference-from-chat-assistants.md](difference-from-chat-assistants.md) |
