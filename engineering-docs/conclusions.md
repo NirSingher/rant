@@ -36,7 +36,7 @@ Each result records which engine and model produced it, so engines can change wi
 - Why on-device first: rants are emotional and the product promise is context you own. The accuracy risk is real but is checked by the evaluation below, and because audio is deleted after 24 hours, re-transcribing with a better engine is possible only within that window.
 
 ### 4. Processing is a staged, re-runnable pipeline
-Ingest, clean, classify (four types, detected automatically, see [E-013](decisions.md)), extract per type, merge into the directory, then periodic synthesis. Raw inputs are never overwritten, and each stage records its model and prompt version. See [content-processing.md](content-processing.md).
+Ingest, clean, classify (four types, detected automatically, see [E-013](decisions.md)), extract per type, merge into the directory. Synthesis (conclusions, action items, digests) comes later, as a workflow over stored artifacts, not in the first version ([E-017](decisions.md)). Raw inputs are never overwritten, and each stage records its model and prompt version. See [content-processing.md](content-processing.md).
 
 ### 5. Processing models: hybrid, with the cloud doing merge and synthesis
 **Confirmed by Nir (2026-12-26):** transcripts may go to a cloud model with consent. Ship with cloud processing and add a private, on-device-only mode later on the same pipeline when it is good enough.

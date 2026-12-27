@@ -70,19 +70,20 @@ The rule: **everything the pipeline produces is a stored, typed artifact, and an
 
 - **Artifacts** are transcripts, labels, extracted items, entity summaries and timelines, digests. Each has a stable ID, a type, a version, the model and prompt that made it, and links back to the transcript spans it came from ([data model rules](#data-model-sync-ready-from-day-one)).
 - **A workflow** reads a selection of artifacts (by time range, topic, rant type or entity) and writes new artifacts. Examples: a weekly digest, "conclusions and action items from the last two weeks", a story arc, a therapist brief, a plan with pruned branches.
-- **The pipeline's own synthesis stage is the first workflow**, not a special case. It runs on demand or on a schedule the user sets, so "process when I am up to it" needs nothing extra.
+- **Synthesis is the first workflow to add, and it is not in the first version.** The product docs leave the process side (conclusions, action items) out of v1 and only leave room for it (P-023). So v1 builds the artifact boundary and the per-recording pipeline (transcribe, classify, extract, merge). When the process side is built, it runs on demand or on a schedule the user sets, so "process when I am up to it" needs nothing extra.
 - **Workflows use the same model proxy and the same local store.** A new workflow is a prompt, a selection query and an output type, not a new subsystem.
 - **Outside consumers come later.** Because artifacts are plain, typed and exportable (Markdown view, JSON export), another product could read them without access to the app's internals. Do not design a public API now. Only keep artifacts self-describing and workflows behind one interface.
 
-This costs little now: artifact types and a selection query in the local database, and synthesis written as a workflow. It avoids rewriting the pipeline when the first new use case arrives.
+This costs little now: typed artifacts and a way to select them in the local database. Nothing else of the process side is built in v1. It avoids rewriting the pipeline when the first new use case arrives.
 
 ## Phases
 
 | Phase | Goal | Contents |
 |---|---|---|
 | 0. Spikes | Settle the risks before building | Action Button recording on a real iPhone; transcription on sample rants of several lengths; the "connecting the dots" check across several recordings. These match the three starting tests in the product docs. |
-| 1. First version | A person can rant and get a useful directory | iPhone app, login gate, on-device transcription, staged pipeline through the model proxy, local database, Markdown export |
+| 1. First version | A person can rant and get a useful directory | iPhone app, login gate, on-device transcription, per-recording pipeline (classify, extract, merge) through the model proxy, local database with typed artifacts, Markdown export. No synthesis or process side yet |
 | 2. Accounts and sync | The directory follows the user | Own backend with synced records, multi-device (iPad and Mac), server-run overnight processing, backup |
+| Later (not scheduled) | The process side | Workflows over stored artifacts: conclusions, action items, digests, story arcs, and uses by other products ([P-023](../product-docs/decisions.md)). Needs only the artifact boundary built in phase 1 |
 | 3. Wider reach | More users and modes | On-device-only private mode, optional cloud transcription, Android, more languages |
 
 Each phase should leave the app usable. Nothing in phase 1 should need to be thrown away in phase 2.
