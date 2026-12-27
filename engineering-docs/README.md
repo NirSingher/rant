@@ -2,33 +2,18 @@
 
 Status: living index · Updated: 2026-12-27
 
-**Start here:** [conclusions.md](conclusions.md) for what we decided and why, then [architecture.md](architecture.md) for how it fits together. Everything decided is logged in [decisions.md](decisions.md).
+**Start here:** [conclusions.md](conclusions.md) for what we decided and why, then [architecture.md](architecture.md) for how it fits together. Everything decided is logged in [decisions.md](decisions.md). To find something by topic, use [index.md](index.md).
 
 ## Index
 
 | Doc | Question it answers | Status | Updated |
 |---|---|---|---|
 | [decisions.md](decisions.md) | What have we decided, and is it confirmed? | Living log | 2026-12-27 |
+| [index.md](index.md) | Where do I find a specific topic, such as Action Button capture, sync or risks? | Living index | 2026-12-27 |
 | [conclusions.md](conclusions.md) | What is the recommended approach for recording and processing, and what is risky? | Proposed | 2026-12-27 |
 | [architecture.md](architecture.md) | What are the components, the data model, the accounts and sync plan, and the build phases? | Proposed | 2026-12-27 |
 | [capture-and-transcription.md](capture-and-transcription.md) | How do we record quickly on a phone, and how do we turn audio into text? | Options | 2026-12-27 |
 | [content-processing.md](content-processing.md) | How do transcripts become the directory, where do models run, how is it stored? | Options | 2026-12-27 |
-
-## Find it by topic
-
-| If you are looking for | Go to |
-|---|---|
-| Action Button, Lock Screen or shortcut recording | [capture-and-transcription.md](capture-and-transcription.md#1-capture) |
-| Transcription engines, accuracy, price per hour | [capture-and-transcription.md](capture-and-transcription.md#2-transcription) |
-| Rant types and what gets extracted from each | [content-processing.md](content-processing.md#1-pipeline) |
-| On-device vs cloud models, privacy trade-off | [content-processing.md](content-processing.md#2-where-processing-runs) |
-| When processing runs (background, catch-up) | [content-processing.md](content-processing.md#3-when-processing-runs-the-deferred-part) |
-| How the directory is stored, Markdown vs database | [content-processing.md](content-processing.md#4-how-the-directory-is-stored) |
-| Login, backend, model proxy | [architecture.md](architecture.md#components) |
-| Sync, multi-device, Android | [architecture.md](architecture.md#accounts-and-sync-phase-2-designed-now-built-later) |
-| Build order and spikes | [architecture.md](architecture.md#phases) |
-| Risks and unverified claims | [conclusions.md](conclusions.md#risks-and-unverified-items) |
-| Open questions | [conclusions.md](conclusions.md#open-questions-for-nir) |
 
 ## Product constraints these docs assume
 
@@ -54,5 +39,5 @@ Facts about vendors, prices and benchmarks were gathered on 2026-12-26 from vend
 
 1. Name it in kebab-case, with no numbers in the file name.
 2. Open with a title, then one line: `Status: ... · Updated: YYYY-MM-DD`.
-3. Add a row to the index table above and, if the doc answers a common question, a row to "Find it by topic".
+3. Add a row to the index table above and, if the doc answers a common question, a row to the topic table in [index.md](index.md).
 4. Record any decision in [decisions.md](decisions.md) with the next `E-` number. When a decision changes, mark the old row superseded and add a new one.
