@@ -16,7 +16,7 @@ These rest on this reading of "processing could be done offline": **processing i
 Record in short segments straight to disk and never block recording on anything else. Keep the audio on the device only.
 
 What this means:
-- Audio is never uploaded, synced or stored in the cloud. We propose excluding it from iCloud device backup too, since a backup would put it in the cloud by another route (unconfirmed, see open question 6).
+- Audio is never uploaded to, synced through or stored on our servers. Nir confirmed that the user's own iCloud device backup carrying it is fine: that is the user's cloud, not ours. So audio is not excluded from device backup, and it can survive a lost phone.
 - A transcript can be redone with a better engine, and processing can be re-run, so the first transcription need not be perfect.
 - Extracted items link to transcript spans, and to audio moments where useful.
 - The user needs a way to see how much space recordings use and to delete them. "For now" suggests this may change, so keep audio storage behind one component that can be changed later.
@@ -68,7 +68,7 @@ Opportunistic background work (charging or Wi-Fi), plus catch-up on app open. Do
 | Android microphone foreground service from a Quick Settings tile (later phase) | New background-start limits on recent Android versions (unverified) | Prototype when Android is planned |
 | On-device accuracy on real rants | Public benchmarks use clean read speech | The evaluation below |
 | Whisper hallucinations on long silences | Rants have pauses | Voice-activity detection plus checks in the evaluation |
-| Audio on the phone is lost with the phone | Audio is local only ([E-014](decisions.md)), and excluded from backup by our proposal | Transcripts and artifacts are kept in the account later, so the directory survives. Decide whether audio loss matters |
+| Audio on the phone is lost with the phone | Audio is local only on our side ([E-014](decisions.md)) | The user's iCloud device backup covers it, and transcripts and artifacts are kept in the account later |
 | Local storage grows | About 7 GB a year at 30 minutes a day (rough estimate) | Storage screen and user deletion |
 | Automatic classification may be wrong | Wrong type means the wrong extraction prompt | The classification evaluation below decides whether users must tag |
 | Apple on-device model context size on current devices | Determines how much chunking the on-device steps need | Read `contextSize` on a test device |
@@ -81,7 +81,7 @@ Opportunistic background work (charging or Wi-Fi), plus catch-up on app open. Do
 3. ~~Which languages at launch?~~ Answered: English only.
 4. ~~Account and sync in the first version?~~ Answered: a login gate now, sync designed in and built later. See [architecture.md](architecture.md).
 5. ~~Is iOS 26 as the minimum acceptable?~~ Answered: yes.
-6. **Which parts of our reading of "keep audio local, not cloud" are right?** We assume: audio is never uploaded, never synced, and excluded from iCloud device backup; the user can delete recordings. If you are fine with iCloud backup carrying it, say so, since it also protects against losing audio with a lost phone.
+6. ~~Is iCloud device backup of the audio acceptable?~~ Answered: yes, it is the user's cloud. Never our cloud.
 
 ## Next step: a small evaluation before building
 

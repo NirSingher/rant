@@ -60,7 +60,7 @@ Sync is a later phase, but it is cheap to prepare for now and expensive to retro
 
 **Proposal:** an own backend for phase 2. Reasons: Android is planned, and a server enables a better processing model. Today the phone must stay awake enough for iOS to grant background time. Once transcripts live on the server, the pipeline can finish overnight without the app, which fits the "feedback later" product idea. Revisit CloudKit if Android is dropped.
 
-Audio stays on the phone, so it is never synced, and we propose excluding it from device backup. That keeps the heaviest and most private data out of sync. Sync carries transcripts, labels, summaries and the user's edits. A second device would get the text but not the original audio.
+Audio stays on the phone, so it is never synced through our servers. The user's own iCloud device backup may include it, which Nir confirmed is fine. That keeps the heaviest and most private data out of sync. Sync carries transcripts, labels, summaries and the user's edits. A second device would get the text but not the original audio.
 
 ## Phases
 
