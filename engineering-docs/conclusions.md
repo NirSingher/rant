@@ -33,7 +33,7 @@ Each result records which engine and model produced it, so engines can change wi
 - **First version (iPhone, English):** Apple's `SpeechAnalyzer`, which needs iOS 26 or later. Free, private, fast, no duration cap.
 - **Later:** a Whisper-family model on the device (English-only weights are smaller and more accurate for English) as a fallback for older iPhones, and the main engine on Android, with voice-activity detection ahead of it.
 - **Cloud batch transcription:** not offered while audio must stay off the cloud ([E-014](decisions.md)). If that changes, it would be off by default, with a vendor on no-training and short-retention terms. At today's listed prices a heavy user costs roughly $0.60 to $5 a month.
-- Why on-device first: rants are emotional and the product promise is context you own. The accuracy risk is real but is checked by the evaluation below, and because audio is deleted after 24 hours, re-transcribing with a better engine is possible only within that window.
+- Why on-device first: rants are emotional and the directory is the user's to keep. The accuracy risk is real but is checked by the evaluation below, and because audio is deleted after 24 hours, re-transcribing with a better engine is possible only within that window.
 
 ### 4. Processing is a staged, re-runnable pipeline
 Ingest, clean, classify (four types, detected automatically, see [E-013](decisions.md)), extract per type, merge into the directory. Synthesis (conclusions, action items, digests) comes later, as a workflow over stored artifacts, not in the first version ([E-017](decisions.md)). Raw inputs are never overwritten, and each stage records its model and prompt version. See [content-processing.md](content-processing.md).
@@ -43,7 +43,7 @@ Ingest, clean, classify (four types, detected automatically, see [E-013](decisio
 
 - On-device for cheap private steps: classification, titling, name redaction.
 - A strong cloud model for extraction, merge and synthesis, because small on-device models are weak at keeping a directory consistent over months and at writing a good reflection, and the on-device context windows are small.
-- This needs an honest privacy line in the product: transcripts are sent to a model provider for processing, with consent, minimal content, and no-training terms. The "context you own" claim is about where the directory lives and that it is exportable, not about nothing ever leaving the phone. This is the decision most worth Nir's attention, because it shapes the pitch.
+- This needs an honest privacy line in the product: transcripts are sent to a model provider for processing, with consent, minimal content, and no-training terms. Keeping the directory the user's own is about where it lives and that it is exportable, not about nothing ever leaving the phone. This is the decision most worth Nir's attention, because it shapes the pitch.
 - A bring-your-own-key option is cheap to add and fits the GPL-3.0 licence.
 
 ### 6. Storage: SQLite plus generated, editable Markdown
