@@ -80,16 +80,26 @@ Confirmed (P-005): processing is in the cloud first. A transcript is sent to an 
 
 The honest consequence is that "context you own" means the directory lives with the person and can leave with them. It does not mean nothing ever leaves the phone. The consent screen has to say this plainly (see [user-flows.md](user-flows.md#flow-1-first-launch)).
 
+## Two sides: rant now, process later
+
+Rant is built around two kinds of day. On some days the person wants to rant and nothing else. On other days they are ready to process everything they said: reach conclusions, action items, a plan, a draft.
+
+- **The rant side** is the first version: capture, then organizing what was said into the directory.
+- **The process side** comes later. It takes the artifacts of the rants (transcripts, type tags, summaries, conclusions, the directory) and feeds them to another process, workflow or product use case. The first version does not build it.
+
+What the first version does about it is keep the artifacts in a form other workflows can read: plain Markdown the person owns, with every item linking to the passage it came from. See [v1-scope.md](v1-scope.md#leaving-room-for-the-process-side).
+
+Examples of what the process side could be, none of them decided: a weekly review that ends in action items, preparing for a therapy session, turning a topic into a plan, a chapter draft, or a blog post.
+
 ## What rant is not (yet)
 
-- **Not a therapy product.** Supporting a therapist or working on perspective and emotions is a possible future direction. It is not a commitment and nothing in the first version depends on it.
 - **Not a live conversation.** The first version does not talk back while the person is speaking.
 - **Not a notes app.** It does not ask the person to organize anything by hand.
 - **Not a general voice assistant.** It does not answer questions about the world.
 
 ## Who it is for
 
-Not yet validated. The people Nir has described are: someone who wants to vent without burdening anyone and to see patterns later; someone ordering strategy over time and pruning paths; someone collecting memories and stories toward a book; and, possibly later, someone preparing for or working alongside a therapist. The first version should be built and tested with a small number of real people from the first two groups. See the [experiments](experiments/README.md).
+Not yet validated. The people Nir has described are: someone who wants to vent without burdening anyone and to see patterns later; someone ordering strategy over time and pruning paths; someone collecting memories and stories toward a book; and someone preparing for a therapy session. The first version should be built and tested with a small number of real people from the first two groups. See the [experiments](experiments/README.md).
 
 ## Risks to keep in view
 

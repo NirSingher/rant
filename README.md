@@ -15,7 +15,7 @@ Rant has four kinds of rant, grouped by whether the analysis would be the same. 
 | **Brainstorm** | Throws out ideas without filtering: a project, a post for a blog, a product. | Ideas clustered by theme, open questions and the promising directions. |
 | **Plan and decide** | Thinks through a strategy or a choice, talking it over time. | Options, trade-offs and commitments, and the paths to prune when there are too many. |
 
-What these share is that the time you want to rant is not the time you want feedback. Rant records first and gives perspective later, when asked. Supporting therapy is a possible future direction, not a commitment.
+What these share is that the time you want to rant is not the time you want feedback. Rant records first and gives perspective later, when asked. Later, a second side can use what rant has built, on the days the person wants to process everything they said and reach conclusions and action items. See [product-docs/concept.md](product-docs/concept.md#two-sides-rant-now-process-later).
 
 | Folder | What is in it |
 |---|---|

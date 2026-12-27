@@ -35,7 +35,8 @@ What the first version includes and what it leaves out on purpose. The aim is th
 | Android | iPhone first. |
 | Other languages | English only to start. |
 | Live or in-conversation feedback | Goes against the core insight that speaking and feedback are separate. |
-| Therapy features, sharing with a therapist | Only a possible future direction (P-007). |
+| The process side: working through everything said to reach conclusions and action items, and any other workflow that uses the artifacts | Added later (P-023). See below. |
+| Sharing with a therapist or anyone else | Not part of the first version. |
 | On-device-only processing mode | Planned later on the same pipeline. |
 | Apple Watch, widgets, other capture triggers | One trigger done well comes first. |
 | Collaboration, sharing, social features | Not part of the concept. |
@@ -52,6 +53,14 @@ Proposed (P-013), because the confirmed decision does not say what the gate talk
 - The gate must not block recording on a missing network once the person has signed in once. A rant must never be lost because sign-in is slow.
 
 Open: the sign-in provider, and whether the gate should appear before the first recording or after it. The proposal is before, because that is what "gate" means and because it keeps the first-launch flow short.
+
+## Leaving room for the process side
+
+Confirmed direction (P-023): a second side will use the artifacts of rants for another workflow, so that the person can rant on some days and process on others. Nothing of it is built in v1. To keep it cheap to add later, v1 should:
+
+- store every artifact (transcript, type tag, summary, conclusion, directory item) as plain Markdown the person owns, as the [engineering docs](../engineering-docs/README.md) propose;
+- keep each item linked to the transcript passage it came from, so a later process can cite its sources;
+- keep the pipeline in separate stages, so a new stage can be added at the end without changing capture.
 
 ## What "done" looks like for v1
 

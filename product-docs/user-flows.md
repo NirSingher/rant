@@ -107,5 +107,6 @@ Proposed (P-012), included in v1 only if Nir confirms it.
 ## Flows left out of v1
 
 - Signing in on a second device and syncing.
+- The process side: a day set aside to work through everything said and end with conclusions and action items (P-023).
 - Sharing a topic or a reflection with a therapist or a friend.
 - Capture from the Apple Watch or a widget.
