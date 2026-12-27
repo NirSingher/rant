@@ -61,7 +61,7 @@ The person is never asked to name, label or categorize anything at this point.
 
 **What can go wrong:**
 - No network or consent not given. Status stays **waiting**, with the reason shown.
-- Processing fails. Status shows **needs retry** and rant retries later. The audio is still on the phone while it is under 24 hours old, so a failure can be retried. If the sweep reaches a recording with no saved transcript, what happens is an open question in [decisions.md](decisions.md#open-questions).
+- Processing fails. Status shows **needs retry** and rant retries later. The audio is still on the phone while it is under 24 hours old, so a failure can be retried. If a recording over 24 hours old still has no saved transcript, the sweep skips it (P-022), transcription keeps retrying, and the person sees a warning on that recording, for example "This rant is not transcribed yet. It is kept on your phone until it is." The wording is a draft.
 - A recording was classified wrongly. The person can change its type (Flow 5). How often this happens is what the [classification experiment](experiments/rant-type-classification.md) measures.
 
 ## Flow 4: Browse the directory
@@ -102,7 +102,7 @@ Rant never sends a reflection unprompted in v1.
 Proposed (P-012), included in v1 only if Nir confirms it.
 
 1. In Settings the person taps **Export**. Rant produces a folder of Markdown files (transcripts, tags, summaries and the directory) and opens the share sheet.
-2. In Settings the person taps **Delete everything**, confirms, and rant deletes any remaining audio, the transcripts and the directory from the phone and from anywhere rant sent them (see the open question on retention in [decisions.md](decisions.md#open-questions)).
+2. In Settings the person taps **Delete everything**, confirms, and rant deletes any remaining audio, the transcripts and the directory from the phone and from anywhere rant sent them (see the open question on cloud retention in [decisions.md](decisions.md#open-questions)).
 
 ## Flows left out of v1
 

@@ -61,4 +61,4 @@ v1 is useful when all of these hold. These are proposals, and the experiments gi
 2. A recording of up to the longest length we support is transcribed and processed correctly. ([experiment](experiments/recording-length-trials.md))
 3. After a few weeks of use, the directory shows connections the person agrees with and did not already see. ([experiment](experiments/connecting-the-dots.md))
 4. Rant detects the type of a rant correctly often enough that the person does not need to tag it. ([experiment](experiments/rant-type-classification.md))
-5. The person never loses a rant: the transcript is saved before the audio is swept, and a failed transcription can be retried while the audio exists. (What happens when it is not saved in time is open.)
+5. The person never loses a rant: the transcript is saved before the audio is swept, and a recording with no saved transcript is skipped by the sweep and retried, with a warning to the person (P-022).
