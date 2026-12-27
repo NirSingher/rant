@@ -8,7 +8,7 @@ The hard part is not summarising one recording. ChatGPT and Claude already do th
 
 ## 1. Pipeline
 
-Each stage writes its output and can be re-run independently. Raw transcripts are never overwritten. The recording stays on the phone only ([E-014](decisions.md)), so a transcript can be redone, and everything after it can be re-run from the transcript.
+Each stage writes its output and can be re-run independently. Raw transcripts are never overwritten. The recording stays on the phone only and is swept after 24 hours ([E-014](decisions.md), [E-015](decisions.md)), so a transcript can be redone only within that window. Everything after the transcript can be re-run from the transcript at any time.
 
 1. **Ingest.** Transcribe the audio, then keep the timestamped transcript, immutable, with the engine, model version and per-segment confidence. The audio stays on the device and is never uploaded.
 2. **Clean (view only).** Remove fillers and fix obvious mis-hearings into a readable version. The raw transcript stays.
@@ -19,7 +19,7 @@ Each stage writes its output and can be re-run independently. Raw transcripts ar
    - Brainstorm: ideas, connections between ideas, open questions, favourites.
    - Plan/decision: options, criteria, constraints, decisions made, next steps, what was dropped.
 5. **Merge into the directory.** Match extracted items to existing topics, needs, people and stories. Create new ones where nothing matches. Update each entity's summary and add this recording to its timeline.
-6. **Synthesise (periodic or on demand).** Weekly digest, "what keeps coming up", a story arc, branches that look abandoned and could be pruned, a brief to take to a therapist.
+6. **Synthesise (on demand or on a schedule the user sets). Not in the first version.** The product docs leave this process side out of v1 (P-023). It will be the first "workflow" over stored artifacts, see [architecture.md](architecture.md#extension-point-workflows-over-rant-artifacts). Weekly digest, "what keeps coming up", a story arc, branches that look abandoned and could be pruned, a brief to take to a therapist.
 
 Stages 1 to 5 run per recording. Stage 6 runs on a schedule or when the user asks. This is where the "feedback later" value is delivered, and it is the stage that most needs a strong model.
 

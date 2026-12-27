@@ -12,7 +12,7 @@ Nothing downstream matters if a rant is lost or the app is slow to start recordi
 
 ### Principles
 
-- **Audio stays on the phone and never goes to our cloud.** Nir's decision of 2026-12-27 ([E-014](decisions.md)), which replaces the earlier choice to delete audio after transcription ([E-012](decisions.md)). The recording is kept locally "for now" and is never uploaded to or synced through our servers. The user's own iCloud device backup may include it, which Nir confirmed is fine because that is the user's cloud, not ours. Transcripts and derived artifacts are kept as well. Because the audio is kept, a transcript can be redone with a better engine, and extracted items can link to both transcript spans and audio moments. We propose that the user can delete any recording. If transcription fails, the audio is still there to retry.
+- **Audio stays on the phone and never goes to our cloud.** Nir's decision of 2026-12-27 ([E-014](decisions.md)), which replaces the earlier choice to delete audio after transcription ([E-012](decisions.md)). The recording is kept locally and a daily sweep removes recordings more than 24 hours old ([E-015](decisions.md)). It is never uploaded to or synced through our servers. The user's own iCloud device backup may include it, which Nir confirmed is fine because that is the user's cloud, not ours. Transcripts and derived artifacts are kept as well. Within the 24-hour window a transcript can be redone with a better engine, and if transcription fails the audio is still there to retry. After the sweep only the transcript remains, so extracted items link to transcript spans. The sweep never removes a recording whose transcript is not saved ([E-016](decisions.md), confirmed by Nir): it keeps the recording, retries, and warns the user. We propose that the user can also delete a recording earlier.
 - **Write to disk continuously.** Record in short segments (for example 30 to 60 seconds) in a compressed format (AAC/m4a, or Opus). A crash, a phone call or a killed process then loses seconds, not the rant.
 - **Do nothing heavy while recording.** No live transcription or LLM calls during capture. This keeps battery and thermal cost low and follows the "not interactive" decision.
 
@@ -32,7 +32,7 @@ Nothing downstream matters if a rant is lost or the app is slow to start recordi
 
 ### Format and size
 
-Speech at 24 to 32 kbps mono AAC or Opus is about 11 to 15 MB per hour, so an hour is small, but a heavy user adds up (about 7 GB a year at 30 minutes a day, a rough estimate). Plan storage management: show how much space recordings use and let the user delete them. Transcription models want 16 kHz mono, so conversion happens in the transcription step.
+Speech at 24 to 32 kbps mono AAC or Opus is about 11 to 15 MB per hour, so storage is not a concern with a 24-hour sweep: a heavy user at 30 minutes a day holds under 10 MB. Transcription models want 16 kHz mono, so conversion happens in the transcription step.
 
 ## 2. Transcription
 
@@ -110,6 +110,6 @@ A heavy user at 30 minutes a day is 15 hours a month, which costs between about 
 
 ### Recommended shape
 
-Put transcription behind one interface (`Transcriber`: audio file in, timestamped segments out, with the engine and model version recorded on the result). Then engines can differ by platform and improve over time without touching the rest of the app. Audio is kept on the device, so a transcript can be redone with a better engine later. Still store per-segment confidence with each transcript and let the user correct the text.
+Put transcription behind one interface (`Transcriber`: audio file in, timestamped segments out, with the engine and model version recorded on the result). Then engines can differ by platform and improve over time without touching the rest of the app. Audio is kept on the device for 24 hours, so a transcript can be redone with a better engine only inside that window. Store per-segment confidence with each transcript and let the user correct the text, because after the sweep the transcript cannot be redone.
 
 See [conclusions.md](conclusions.md) for the engines to start with.
