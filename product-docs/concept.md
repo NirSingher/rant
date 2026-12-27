@@ -59,11 +59,17 @@ Confirmed (P-017): rant detects and classifies the type automatically, so captur
 
 ## What rant keeps
 
-Confirmed (P-018): rant keeps the transcript and everything produced from a rant after it is recorded: its type tag, summaries, conclusions, and the topics, needs and stories in the directory. **The recording itself is not kept.**
+Confirmed (P-018): rant keeps the transcript and everything produced from a rant after it is recorded: its type tag, summaries, conclusions, and the topics, needs and stories in the directory. 
+Confirmed (P-020): **the recording stays on the phone for now, and never goes to the cloud.** Only the transcript can leave the phone, and only with the person's consent. Nir first said the recording should not be kept at all, then changed this on 2026-12-27 to keep it locally for now. How long it is kept in the end is open.
 
-The person's own words are therefore the transcript, and every item in the directory links to a passage of it. There is no audio to replay.
+Every item in the directory links to a passage of the transcript, and the person can play the matching audio from the phone.
 
-Proposed (P-019), our reading and not Nir's words: the audio is deleted once its transcript has been saved safely on the phone, and not before. Until then it is kept, so a failed transcription or a full disk does not lose a rant. One consequence to be aware of: a transcript cannot be redone with a better engine later, so the transcript has to be good enough the first time. The [length trials](experiments/recording-length-trials.md) check that.
+Consequences to keep in mind:
+
+- **Transcription has to run on the phone.** Audio never goes to the cloud, so the cloud transcription option in [engineering-docs](../engineering-docs/README.md) is ruled out for now. Apple's on-device speech engine on iOS 26 fits. The [length trials](experiments/recording-length-trials.md) check that its accuracy is good enough.
+- **Transcripts can be redone** later with a better engine, because the audio is still there.
+- **Audio takes space.** Long recordings add up on the phone, which is why the "for now" matters. Keeping it forever would need storage controls.
+- **The privacy line is simple and honest:** your voice stays on your phone, and only the text is sent, with your consent.
 
 ## Where processing runs
 

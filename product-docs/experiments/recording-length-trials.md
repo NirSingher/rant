@@ -27,8 +27,7 @@ It tests three things separately, because they can fail separately:
 
 ## How to run it
 
-0. **Keep the audio for the trial.** The app will delete audio once the transcript is saved (P-019), but the trial needs the audio to re-run transcription and to hand-correct references. Keep these files in a private folder and delete them when the trial ends.
-1. Record everything on the prototype from the [capture experiment](action-button-capture.md) or any recorder that saves the full audio.
+0. **Keep the audio for the trial.** The app keeps audio on the phone (P-020), and the trial also needs it to re-run transcription and to hand-correct references. Keep the trial files in a private folder and delete them when the trial ends. Cloud transcription is ruled out for the app by P-020, so it is run here only to measure how much accuracy on-device transcription gives up.1. Record everything on the prototype from the [capture experiment](action-button-capture.md) or any recorder that saves the full audio.
 2. For each recording, transcribe with each engine. Log the time taken.
 3. Hand-correct three 2-minute excerpts per recording (from the start, the middle and the end) to be the reference.
 4. Run processing in both variants. Log time, cost and the output.
@@ -66,7 +65,7 @@ Proposed thresholds, not agreed. Cost needs real vendor prices at the time of th
 | Time to done for a 30-minute rant | 10 minutes or less when online | 10 to 30 minutes | over 30 minutes |
 | Cost of a heavy user for a month | At most the price we would be willing to charge for it (to be set, for example under a small fraction of a subscription price) | Within 2 times that | Over 2 times |
 
-Transcription accuracy matters more than it first looks: because rant does not keep the audio (P-018), the transcript cannot be redone later with a better engine. If transcription only passes with the cloud engine, that is a stronger reason to use it.
+Audio never goes to the cloud (P-020), so the on-device engine is the one that has to pass. If only the cloud engine passes, that is a conflict with P-020 to take back to Nir, not a change to make quietly.
 
 The pass line is applied to the length where the result holds, which gives the answer, not a single yes or no: "rant works well up to 30 minutes in one piece, and needs chunking beyond that".
 
@@ -74,7 +73,7 @@ The pass line is applied to the length where the result holds, which gives the a
 
 - **Pass up to some length L:** set the maximum single-piece length to L. Longer recordings are split automatically. Record L in [v1-scope.md](../v1-scope.md) and the stop-after-maximum rule in [Flow 2](../user-flows.md#flow-2-capture-a-rant).
 - **Chunking beats whole-transcript on recall or faithfulness:** make chunking the default and note it as an engineering decision.
-- **Cloud transcription is much better than on-device:** raise it with Nir as a change to the proposed on-device-first transcription decision in [engineering-docs/conclusions.md](../../engineering-docs/conclusions.md).
+- **Cloud transcription is much better than on-device:** audio is kept off the cloud (P-020), so this is a conflict to raise with Nir, along with the options: a better on-device engine, correcting transcripts afterwards from context, or a consented exception.
 - **Fail even at 5 minutes:** processing quality is not good enough to build on. Change the model, the prompt or the approach before building more.
 - **Cost fails:** consider cheaper models for early stages, on-device steps (the private mode), or a limit on recording length per day.
 
