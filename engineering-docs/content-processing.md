@@ -8,12 +8,12 @@ The hard part is not summarising one recording. ChatGPT and Claude already do th
 
 ## 1. Pipeline
 
-Each stage writes its output and can be re-run independently. Raw transcripts are never overwritten. The recording stays on the phone only and is swept after 24 hours ([E-014](decisions.md), [E-015](decisions.md)), so a transcript can be redone only within that window. Everything after the transcript can be re-run from the transcript at any time.
+Each stage writes its output and can be re-run independently. Raw transcripts are never overwritten. The recording stays on the phone and is kept until processing is done, then swept once it is more than 24 hours old ([E-014](decisions.md), [E-015](decisions.md), [E-022](decisions.md)), so a transcript can be redone only while the audio exists. Everything after the transcript can be re-run from the transcript at any time.
 
-1. **Ingest.** Upload the audio to the transcription vendor, which keeps nothing ([E-019](decisions.md)). Keep the timestamped transcript, immutable, with the engine, model version and per-segment confidence. The audio stays on the phone until the sweep and is never stored on our cloud.
+1. **Ingest.** Upload the audio to the transcription vendor, which keeps nothing ([E-019](decisions.md)). Keep the timestamped transcript, immutable, with the engine, model version and per-segment confidence. The audio stays on the phone until processing is done and it has been swept, and is never stored on our cloud.
 2. **Clean (view only).** Remove fillers and fix obvious mis-hearings into a readable version. The raw transcript stays.
 3. **Classify automatically.** Label the recording with one or more of the four types: vent, journal/memory/story, brainstorm, plan/decision. Nir's decision ([E-013](decisions.md)): detect the type automatically first, measure accuracy, then decide whether users must tag their own rants. Store the label with a confidence and where it came from (automatic or user). A recording can be mixed, and the user can correct the label, which also builds a labelled set for evaluation. If confidence is low, run a general extraction prompt instead of guessing. The type chooses the extraction prompt in the next step, which is why the types are grouped by "would the analysis be the same".
-4. **Extract.** Per type, produce structured items. Each item carries a pointer to the transcript span it came from.
+4. **Extract, and check.** Per type, produce structured items. Each item carries a pointer to the transcript span it came from. If something does not make sense (a garbled passage, an unsure name, a contradiction), flag the span and go back to the original recording to re-check just that passage ([E-022](decisions.md), [architecture.md](architecture.md#going-back-to-the-recording)). The patched transcript notes that it was re-checked.
    - Vent: emotions, triggers, the underlying need, people involved, what the user wished would happen.
    - Journal/memory/story: events, people, places, dates, feelings, a short narrative.
    - Brainstorm: ideas, connections between ideas, open questions, favourites.
@@ -67,7 +67,7 @@ The user supplies their own model API key, or points the app at their own server
 
 "Offline" means not in real time ([E-018](decisions.md)). Recording needs no connection. Transcription and processing both need one, so work waits in a queue until the phone is online.
 
-- **One queue, two kinds of waiting item.** A recording waits as audio until the phone is online, then it is uploaded for transcription ([E-019](decisions.md)). Once its transcript is saved, processing (classify, extract, merge) calls the cloud model and waits for a connection if there is none. A rant queued offline can wait days. The 24-hour sweep never removes a recording without a saved transcript ([E-016](decisions.md)), so audio stays on the phone until it has been transcribed.
+- **One queue, two kinds of waiting item.** A recording waits as audio until the phone is online, then it is uploaded for transcription ([E-019](decisions.md)). Once its transcript is saved, processing (classify, extract, merge) calls the cloud model and waits for a connection if there is none. A rant queued offline can wait days. The sweep never removes a recording until its processing is done ([E-016](decisions.md), [E-022](decisions.md)), so audio stays on the phone until then, including when processing stalls.
 - **No loss while waiting.** Queued items are stored in the local database and survive restarts. The user sees per-recording status: recorded, waiting for connection, transcribed, processed.
 - **Retries.** Failed or interrupted calls retry with backoff when the connection returns.
 

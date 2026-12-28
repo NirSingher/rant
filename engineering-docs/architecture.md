@@ -8,7 +8,7 @@ How the pieces fit, in phases. It builds on the decisions in [decisions.md](deci
 
 - **iPhone only.** Native Swift and SwiftUI. No cross-platform framework until Android is on the table.
 - **English only.**
-- **Audio stays on the phone for 24 hours and is never stored on our cloud** ([E-014](decisions.md), [E-015](decisions.md)). It is uploaded only to a transcription vendor, for the transcription call, and not kept ([E-019](decisions.md)). Transcripts and derived artifacts are kept and later synced.
+- **Audio stays on the phone until processing is done, and then for up to 24 hours from recording, and is never stored on our cloud** ([E-014](decisions.md), [E-015](decisions.md), [E-022](decisions.md)). It is uploaded only to a transcription vendor, for each transcription call, and the vendor keeps nothing ([E-019](decisions.md)). Transcripts and derived artifacts are kept and later synced.
 - **Rant type is detected automatically** ([E-013](decisions.md)).
 - **Login gate in place from day one.** Users sign in before using the app. Accounts exist so the app can call the cloud model safely. Sync does not exist yet.
 - **Minimum iOS 26** (confirmed by Nir). It was needed for Apple's on-device engine, which is no longer the transcription default ([E-019](decisions.md)), so the minimum could be lowered if reach needs it. Keep iOS 26 until there is a reason to change.
@@ -43,13 +43,36 @@ Nir decided on 2026-12-28 that transcription happens in the cloud and the audio 
 
 1. The app records to local segments. No connection is needed.
 2. A recording enters the upload queue. When the phone is online, the app asks our backend for a short-lived credential (this is where the login gate matters) and uploads the audio straight to the vendor. A background upload session lets the upload finish with the app closed.
-3. The vendor returns a timestamped transcript. The app checks it (not empty, covers the recorded length) and saves it. Only then does the recording count as transcribed.
-4. The vendor must not keep the audio. The phone copy stays until the 24-hour sweep, and the sweep never removes a recording without a saved transcript ([E-015](decisions.md), [E-016](decisions.md)).
+3. The vendor returns a timestamped transcript. The app checks it (not empty, covers the recorded length) and saves it. The recording now counts as transcribed, but not yet as processed.
+4. The pipeline classifies, extracts and merges. If a step finds something that does not make sense, it can go back to the original recording (next section).
+5. When processing is done and results are saved, the recording becomes eligible for the sweep. The sweep removes it once it is more than 24 hours old ([E-015](decisions.md), [E-022](decisions.md)).
 
-Choices and open items ([E-020](decisions.md)):
+The vendor must not keep the uploaded audio after its call ends. Audio is kept on the phone until processing is done, and never in our cloud ([E-014](decisions.md)).
+
+### Going back to the recording
+
+Nir's correction of 2026-12-28 ([E-022](decisions.md)): audio is kept until processing is done, so the analysis can go back to the original when something does not make sense. Examples: a garbled passage, a name the model is unsure of, two readings of one sentence, or a transcript that contradicts the rest of the rant.
+
+How it works (proposed, [E-023](decisions.md)):
+- A processing step marks a doubtful span with its transcript timestamps and a reason.
+- The phone cuts that span, plus a few seconds either side, from the original recording and sends only that clip to the transcription vendor again, possibly with a different model or setting.
+- The result patches the transcript, and the affected extraction step runs again on that span. The patched transcript keeps a note that it was re-checked.
+- Each uploaded clip is deleted when its call ends. Nothing sits in the cloud between calls, and our servers never hold audio.
+
+What this needs: a phone that is reachable while processing runs, so in phase 1 the phone drives processing (it already does, because the backend is stateless). Spans are small, so the extra cost is tiny.
+
+**Conflict with server-run processing in phase 2.** Overnight processing without the app open would have no audio to go back to, since the phone is not reachable and our cloud holds none. Options: the server asks the phone for clips when it next connects (processing stalls until then), the server processes from the transcript only and skips go-back, or the server holds the audio temporarily until processing is done. The last one breaks "never stored on our cloud" and is the alternative on the open decision card. Until Nir decides, the plan assumes phone-only audio.
+
+**Stalled or failing processing** ([E-024](decisions.md)):
+- A recording is only swept after processing is done. A rant queued offline, or one whose processing keeps failing, keeps its audio on the phone.
+- Failed calls retry with backoff when the connection returns.
+- The user is warned when a recording is still unprocessed after 24 hours, and again after a longer time. The user can discard the audio by hand, or export it.
+- There is no automatic deletion cap, so no rant is lost. Storage is bounded by how many rants are stuck, and the app shows the space used.
+
+Choices and open itemsChoices and open items ([E-020](decisions.md)):
 - **Direct upload vs pass-through.** Direct upload means our servers never see audio, which fits "never on rant's cloud" best. It needs a vendor that supports short-lived client credentials or pre-signed uploads (**unverified**, check each vendor). A pass-through proxy that streams and stores nothing is the fallback, but audio then does cross our servers in transit.
 - **File size limits and chunking.** Vendors cap file size and length (**unverified**). A one-hour AAC file is small, but if a vendor needs chunks, cut at pauses with voice-activity detection or overlap the chunks so words are not split.
-- **A rant queued offline can wait days.** The sweep does not remove it ([E-016](decisions.md)), so the phone may hold audio for longer than 24 hours. Show the user that rants are waiting for a connection.
+- **A rant queued offline can wait days.** The sweep does not remove it until processing is done ([E-022](decisions.md)), so the phone may hold audio for longer than 24 hours. Show the user that rants are waiting for a connection.
 
 ### Why the login gate does real work in phase 1
 
