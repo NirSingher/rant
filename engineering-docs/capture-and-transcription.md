@@ -2,7 +2,7 @@
 
 Status: options, with the iPhone-first conclusion in [conclusions.md](conclusions.md) · Updated: 2026-12-27
 
-Scope update: the first version is iPhone only and English only ([E-003, E-004](decisions.md)). The Android and multi-language material below is kept for later phases.
+Scope update: the first version is iPhone only and English only ([E-003, E-004](decisions.md)), and transcription is done in the cloud ([E-019](decisions.md)). The Android and multi-language material below is kept for later phases.
 
 Two problems: getting audio recorded reliably with almost no friction, and turning it into text.
 
@@ -12,7 +12,7 @@ Nothing downstream matters if a rant is lost or the app is slow to start recordi
 
 ### Principles
 
-- **Audio stays on the phone and never goes to our cloud.** Nir's decision of 2026-12-27 ([E-014](decisions.md)), which replaces the earlier choice to delete audio after transcription ([E-012](decisions.md)). The recording is kept locally and a daily sweep removes recordings more than 24 hours old ([E-015](decisions.md)). It is never uploaded to or synced through our servers. The user's own iCloud device backup may include it, which Nir confirmed is fine because that is the user's cloud, not ours. Transcripts and derived artifacts are kept as well. Within the 24-hour window a transcript can be redone with a better engine, and if transcription fails the audio is still there to retry. After the sweep only the transcript remains, so extracted items link to transcript spans. The sweep never removes a recording whose transcript is not saved ([E-016](decisions.md), confirmed by Nir): it keeps the recording, retries, and warns the user. We propose that the user can also delete a recording earlier.
+- **Audio stays on the phone and is never stored on our cloud.** Nir's decision of 2026-12-27 ([E-014](decisions.md)), which replaces the earlier choice to delete audio after transcription ([E-012](decisions.md)). The recording is kept locally and a daily sweep removes recordings more than 24 hours old ([E-015](decisions.md)). It is never stored on or synced through our servers. It is uploaded to a transcription vendor only for the transcription call ([E-019](decisions.md)). The user's own iCloud device backup may include it, which Nir confirmed is fine because that is the user's cloud, not ours. Transcripts and derived artifacts are kept as well. Within the 24-hour window a transcript can be redone with a better engine, and if transcription fails the audio is still there to retry. After the sweep only the transcript remains, so extracted items link to transcript spans. The sweep never removes a recording whose transcript is not saved ([E-016](decisions.md), confirmed by Nir): it keeps the recording, retries, and warns the user. We propose that the user can also delete a recording earlier.
 - **Write to disk continuously.** Record in short segments (for example 30 to 60 seconds) in a compressed format (AAC/m4a, or Opus). A crash, a phone call or a killed process then loses seconds, not the rant.
 - **Do nothing heavy while recording.** No live transcription or LLM calls during capture. This keeps battery and thermal cost low and follows the "not interactive" decision.
 
@@ -36,6 +36,8 @@ Speech at 24 to 32 kbps mono AAC or Opus is about 11 to 15 MB per hour, so stora
 
 ## 2. Transcription
 
+**Decision (Nir, 2026-12-28, [E-019](decisions.md)): transcription is done in the cloud.** The audio is uploaded for the call and not stored by rant. Option E is therefore the first-version path, and options A to D are the basis of the later on-device mode. The vendor is chosen by the evaluation in [conclusions.md](conclusions.md#next-step-a-small-evaluation-before-building).
+
 ### What we need from a transcriber
 
 | Need | Why |
@@ -48,7 +50,7 @@ Speech at 24 to 32 kbps mono AAC or Opus is about 11 to 15 MB per hour, so stora
 | Speaker labels | Not needed for a monologue. Needed only if a user records a conversation, which is out of scope for now. |
 | Cost that scales | A heavy user may record 30 to 60 minutes a day. |
 
-### Option A: Apple's on-device engine (iOS)
+### Option A: Apple's on-device engine (iOS), later private mode
 
 Apple's `SpeechAnalyzer` / `SpeechTranscriber` (iOS 26 and later) runs fully on the device.
 
@@ -58,7 +60,7 @@ Apple's `SpeechAnalyzer` / `SpeechTranscriber` (iOS 26 and later) runs fully on 
 - Cost: free. Privacy: audio never leaves the phone.
 - Caveat: the benchmark is clean read speech on a Mac chip, not a phone with a noisy room.
 
-### Option B: Whisper-family models on the device (iOS and Android)
+### Option B: Whisper-family models on the device (iOS and Android), later private mode
 
 Runtimes: WhisperKit (Core ML, iOS 16 and later), whisper.cpp, sherpa-onnx, LiteRT and ExecuTorch builds. Arm publishes int8 Whisper tiny, base, small and medium builds for Android.
 
@@ -75,7 +77,7 @@ NVIDIA's Parakeet and Nemotron streaming models, and new compact research models
 
 Android offers an on-device `SpeechRecognizer` on supported devices. It is aimed at short dictation and varies by manufacturer and OS version. **Unverified** for long-form use. A reasonable candidate for a quick check, not for the foundation.
 
-### Option E: Cloud transcription APIs
+### Option E: Cloud transcription APIs (first version)
 
 Prices below are per audio minute for batch (non-streaming) use, as listed by a third-party aggregator on 2026-12-25. **Verify against vendor pages before relying on them.**
 
@@ -93,16 +95,16 @@ Prices below are per audio minute for batch (non-streaming) use, as listed by a 
 A heavy user at 30 minutes a day is 15 hours a month, which costs between about $0.60 (Groq) and $5.40 (OpenAI top tier). That is small next to the LLM cost of processing, and small enough to include in a subscription or leave to a bring-your-own-key option.
 
 - Pros: best accuracy on hard audio, no model on the phone, identical behaviour on both platforms, easy to swap vendors.
-- Cons: audio leaves the device, which conflicts with [E-014](decisions.md). **Not offered while audio must stay off the cloud.** The material is kept here for the record. For an app whose pitch includes owning your context, and whose content is often emotional, that needs a clear user-facing consent and a vendor with no-training and short-retention terms. Uploads on mobile networks need resumable background transfer.
+- Cons: audio leaves the device, so consent and vendor terms matter ([E-019](decisions.md), [E-021](decisions.md)). Requirements: zero retention of the audio, no training or human review, a data-processing agreement, and short-lived client credentials where the vendor supports them so the audio does not cross our servers ([E-020](decisions.md)). Retention terms, file size limits and credential support are **unverified** for every vendor above. Uploads on mobile networks need resumable background transfer, and long files may need chunking at pauses.
 
 ### Comparison
 
-| | On-device (Apple) | On-device (Whisper-family) | Cloud batch |
+| | On-device (Apple), later | On-device (Whisper-family), later | Cloud batch (first version) |
 |---|---|---|---|
-| Privacy | Best | Best | Needs consent and trusted vendor |
+| Privacy | Best | Best | Audio reaches a vendor: needs consent, zero retention |
 | Accuracy on messy speech | Unknown, good on clean | Good, depends on model size | Best |
 | Cost to us | None | None | Cents per hour |
-| Works with no connection | Yes | Yes | No (waits until online) |
+| Works with no connection | Yes | Yes | No (audio waits in the queue until online) |
 | Battery and heat | Low (optimised engine) | Moderate to high | Low (upload only) |
 | Android | No | Yes | Yes |
 | Languages | About 30 | 100+ | 50 to 100+ |
@@ -110,6 +112,6 @@ A heavy user at 30 minutes a day is 15 hours a month, which costs between about 
 
 ### Recommended shape
 
-Put transcription behind one interface (`Transcriber`: audio file in, timestamped segments out, with the engine and model version recorded on the result). Then engines can differ by platform and improve over time without touching the rest of the app. Audio is kept on the device for 24 hours, so a transcript can be redone with a better engine only inside that window. Store per-segment confidence with each transcript and let the user correct the text, because after the sweep the transcript cannot be redone.
+Put transcription behind one interface (`Transcriber`: audio file in, timestamped segments out, with the engine and model version recorded on the result). The first implementation uploads to a cloud vendor. An on-device implementation (Apple's engine or a Whisper-family model) can be added for the private mode without touching the rest of the app. Audio is kept on the device for 24 hours, so a transcript can be redone, with a different vendor if needed, only inside that window. Store per-segment confidence with each transcript and let the user correct the text, because after the sweep the transcript cannot be redone.
 
 See [conclusions.md](conclusions.md) for the engines to start with.

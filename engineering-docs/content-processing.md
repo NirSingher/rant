@@ -10,7 +10,7 @@ The hard part is not summarising one recording. ChatGPT and Claude already do th
 
 Each stage writes its output and can be re-run independently. Raw transcripts are never overwritten. The recording stays on the phone only and is swept after 24 hours ([E-014](decisions.md), [E-015](decisions.md)), so a transcript can be redone only within that window. Everything after the transcript can be re-run from the transcript at any time.
 
-1. **Ingest.** Transcribe the audio, then keep the timestamped transcript, immutable, with the engine, model version and per-segment confidence. The audio stays on the device and is never uploaded.
+1. **Ingest.** Upload the audio to the transcription vendor, which keeps nothing ([E-019](decisions.md)). Keep the timestamped transcript, immutable, with the engine, model version and per-segment confidence. The audio stays on the phone until the sweep and is never stored on our cloud.
 2. **Clean (view only).** Remove fillers and fix obvious mis-hearings into a readable version. The raw transcript stays.
 3. **Classify automatically.** Label the recording with one or more of the four types: vent, journal/memory/story, brainstorm, plan/decision. Nir's decision ([E-013](decisions.md)): detect the type automatically first, measure accuracy, then decide whether users must tag their own rants. Store the label with a confidence and where it came from (automatic or user). A recording can be mixed, and the user can correct the label, which also builds a labelled set for evaluation. If confidence is low, run a general extraction prompt instead of guessing. The type chooses the extraction prompt in the next step, which is why the types are grouped by "would the analysis be the same".
 4. **Extract.** Per type, produce structured items. Each item carries a pointer to the transcript span it came from.
@@ -65,10 +65,10 @@ The user supplies their own model API key, or points the app at their own server
 
 ## 3. When processing runs (not in real time)
 
-"Offline" means not in real time ([E-018](decisions.md)). Recording needs no connection. Processing needs one, so work waits in a queue until the phone is online.
+"Offline" means not in real time ([E-018](decisions.md)). Recording needs no connection. Transcription and processing both need one, so work waits in a queue until the phone is online.
 
-- **Two queues, with different needs.** Transcription runs on the phone and needs no connection, so it runs soon after recording even when offline. Processing (classify, extract, merge) calls the cloud model and waits for a connection. So the queue that waits for the network holds transcripts, not audio, and the 24-hour audio sweep is not delayed by being offline ([E-015](decisions.md)).
-- **No loss while waiting.** Queued items are stored in the local database and survive restarts. The user sees per-recording status: recorded, transcribed, waiting for connection, processed.
+- **One queue, two kinds of waiting item.** A recording waits as audio until the phone is online, then it is uploaded for transcription ([E-019](decisions.md)). Once its transcript is saved, processing (classify, extract, merge) calls the cloud model and waits for a connection if there is none. A rant queued offline can wait days. The 24-hour sweep never removes a recording without a saved transcript ([E-016](decisions.md)), so audio stays on the phone until it has been transcribed.
+- **No loss while waiting.** Queued items are stored in the local database and survive restarts. The user sees per-recording status: recorded, waiting for connection, transcribed, processed.
 - **Retries.** Failed or interrupted calls retry with backoff when the connection returns.
 
 - **After recording, if online and the phone is not stressed:** a short delay, then run stages 2 to 5. Best experience, because the result is ready when the user next opens the app.

@@ -8,36 +8,52 @@ How the pieces fit, in phases. It builds on the decisions in [decisions.md](deci
 
 - **iPhone only.** Native Swift and SwiftUI. No cross-platform framework until Android is on the table.
 - **English only.**
-- **Audio stays on the phone for 24 hours and never goes to our cloud** ([E-014](decisions.md), [E-015](decisions.md)). Transcripts and derived artifacts are kept and later synced.
+- **Audio stays on the phone for 24 hours and is never stored on our cloud** ([E-014](decisions.md), [E-015](decisions.md)). It is uploaded only to a transcription vendor, for the transcription call, and not kept ([E-019](decisions.md)). Transcripts and derived artifacts are kept and later synced.
 - **Rant type is detected automatically** ([E-013](decisions.md)).
 - **Login gate in place from day one.** Users sign in before using the app. Accounts exist so the app can call the cloud model safely. Sync does not exist yet.
-- **Minimum iOS 26** (confirmed by Nir). Apple's `SpeechAnalyzer` needs it, so no Whisper-family fallback is needed in the first version.
+- **Minimum iOS 26** (confirmed by Nir). It was needed for Apple's on-device engine, which is no longer the transcription default ([E-019](decisions.md)), so the minimum could be lowered if reach needs it. Keep iOS 26 until there is a reason to change.
 
 ## Components
 
 ```
-iPhone app (Swift)                              Backend (thin, phase 1)
-┌────────────────────────────┐                  ┌──────────────────────────┐
-│ Capture   Action Button,   │                  │ Auth: verify Sign in     │
-│           Lock Screen,     │                  │   with Apple, issue      │
-│           widget, Shortcut │                  │   session tokens         │
-│ Audio store (local only,   │
-│   m4a segments)            │                  │ Model proxy: forwards    │
-│ Transcriber (SpeechAnalyzer)│   HTTPS + token  │   requests to the LLM,   │
-│ Pipeline runner  ──────────┼─────────────────▶│   rate limits per user,  │
-│ Local DB (SQLite)          │                  │   keeps no transcripts   │
-│ Markdown view (files)      │◀─────────────────┤ Usage and abuse limits   │
-└────────────────────────────┘   structured     └──────────────────────────┘
-                                 results
+iPhone app (Swift)                          Backend (thin, phase 1)
+┌──────────────────────────┐                ┌──────────────────────────┐
+│ Capture  Action Button,  │                │ Auth: verify Sign in     │
+│          Lock Screen,    │                │   with Apple, issue      │
+│          widget, Shortcut│                │   session tokens         │
+│ Audio store (local only, │                │ Credentials: short-lived │
+│   m4a segments)          │  audio, direct │   keys for the vendor    │
+│ Upload queue ────────────┼──────┐         │ Model proxy: forwards    │
+│ Pipeline runner  ────────┼──────┼────────▶│   requests to the LLM,   │
+│ Local DB (SQLite)        │      │         │   rate limits per user,  │
+│ Markdown view (files)    │◀─────┼─────────┤   keeps no audio or      │
+└──────────────────────────┘ text │ results │   transcripts            │
+                                  ▼         └──────────────────────────┘
+                          Transcription vendor
+                          (zero retention)
 ```
 
-- The app owns capture, transcription, the local database and the directory.
-- The backend in phase 1 holds an account record and usage counters, and forwards model calls. It stores no transcripts or directory content. That keeps the privacy promise simple and the backend small.
-- The model provider is behind our proxy, so providers can change without an app update. The provider must have zero-retention or no-training terms.
+- The app owns capture, the upload queue, the local database and the directory.
+- The backend in phase 1 holds an account record and usage counters, issues short-lived vendor credentials, and forwards model calls. It stores no audio, transcripts or directory content. That keeps the privacy promise simple and the backend small.
+- The model provider and the transcription vendor are both behind our backend's credentials, so either can change without an app update. Both must have zero-retention and no-training terms.
+
+### Transcription path
+
+Nir decided on 2026-12-28 that transcription happens in the cloud and the audio is not stored by rant ([E-019](decisions.md)).
+
+1. The app records to local segments. No connection is needed.
+2. A recording enters the upload queue. When the phone is online, the app asks our backend for a short-lived credential (this is where the login gate matters) and uploads the audio straight to the vendor. A background upload session lets the upload finish with the app closed.
+3. The vendor returns a timestamped transcript. The app checks it (not empty, covers the recorded length) and saves it. Only then does the recording count as transcribed.
+4. The vendor must not keep the audio. The phone copy stays until the 24-hour sweep, and the sweep never removes a recording without a saved transcript ([E-015](decisions.md), [E-016](decisions.md)).
+
+Choices and open items ([E-020](decisions.md)):
+- **Direct upload vs pass-through.** Direct upload means our servers never see audio, which fits "never on rant's cloud" best. It needs a vendor that supports short-lived client credentials or pre-signed uploads (**unverified**, check each vendor). A pass-through proxy that streams and stores nothing is the fallback, but audio then does cross our servers in transit.
+- **File size limits and chunking.** Vendors cap file size and length (**unverified**). A one-hour AAC file is small, but if a vendor needs chunks, cut at pauses with voice-activity detection or overlap the chunks so words are not split.
+- **A rant queued offline can wait days.** The sweep does not remove it ([E-016](decisions.md)), so the phone may hold audio for longer than 24 hours. Show the user that rants are waiting for a connection.
 
 ### Why the login gate does real work in phase 1
 
-Putting a model key in the app would let anyone extract it and run up our bill. So the app talks to our proxy, and the proxy needs to know who is calling to limit abuse and cost. Sign in with Apple gives that with little friction. Apple's rules expect it to be offered if any other third-party sign-in is offered (**unverified**, check current App Store guidelines).
+Putting a model or vendor key in the app would let anyone extract it and run up our bill. So the app talks to our proxy, and the proxy needs to know who is calling to limit abuse and cost. Sign in with Apple gives that with little friction. Apple's rules expect it to be offered if any other third-party sign-in is offered (**unverified**, check current App Store guidelines).
 
 ## Data model, sync-ready from day one
 
@@ -81,10 +97,10 @@ This costs little now: typed artifacts and a way to select them in the local dat
 | Phase | Goal | Contents |
 |---|---|---|
 | 0. Spikes | Settle the risks before building | Action Button recording on a real iPhone; transcription on sample rants of several lengths; the "connecting the dots" check across several recordings. These match the three starting tests in the product docs. |
-| 1. First version | A person can rant and get a useful directory | iPhone app, login gate, on-device transcription, per-recording pipeline (classify, extract, merge) through the model proxy, local database with typed artifacts, Markdown export. No synthesis or process side yet |
+| 1. First version | A person can rant and get a useful directory | iPhone app, login gate, cloud transcription (audio uploaded, not stored), per-recording pipeline (classify, extract, merge) through the model proxy, local database with typed artifacts, Markdown export. No synthesis or process side yet |
 | 2. Accounts and sync | The directory follows the user | Own backend with synced records, multi-device (iPad and Mac), server-run overnight processing, backup |
 | Later (not scheduled) | The process side | Workflows over stored artifacts: conclusions, action items, digests, story arcs, and uses by other products ([P-023](../product-docs/decisions.md)). Needs only the artifact boundary built in phase 1 |
-| 3. Wider reach | More users and modes | On-device-only private mode, optional cloud transcription, Android, more languages |
+| 3. Wider reach | More users and modes | On-device-only private mode (including on-device transcription), Android, more languages |
 
 Each phase should leave the app usable. Nothing in phase 1 should need to be thrown away in phase 2.
 
