@@ -53,7 +53,7 @@ The vendor must not keep the uploaded audio after its call ends. Audio is kept o
 
 Nir's correction of 2026-12-28 ([E-022](decisions.md)): audio is kept until processing is done, so the analysis can go back to the original when something does not make sense. Examples: a garbled passage, a name the model is unsure of, two readings of one sentence, or a transcript that contradicts the rest of the rant.
 
-How it works (proposed, [E-023](decisions.md)):
+How it works (confirmed by Nir on 2026-12-28, [E-023](decisions.md)):
 - A processing step marks a doubtful span with its transcript timestamps and a reason.
 - The phone cuts that span, plus a few seconds either side, from the original recording and sends only that clip to the transcription vendor again, possibly with a different model or setting.
 - The result patches the transcript, and the affected extraction step runs again on that span. The patched transcript keeps a note that it was re-checked.
@@ -61,7 +61,7 @@ How it works (proposed, [E-023](decisions.md)):
 
 What this needs: a phone that is reachable while processing runs, so in phase 1 the phone drives processing (it already does, because the backend is stateless). Spans are small, so the extra cost is tiny.
 
-**Conflict with server-run processing in phase 2.** Overnight processing without the app open would have no audio to go back to, since the phone is not reachable and our cloud holds none. Options: the server asks the phone for clips when it next connects (processing stalls until then), the server processes from the transcript only and skips go-back, or the server holds the audio temporarily until processing is done. The last one breaks "never stored on our cloud" and is the alternative on the open decision card. Until Nir decides, the plan assumes phone-only audio.
+**Conflict with server-run processing in phase 2.** Overnight processing without the app open would have no audio to go back to, since the phone is not reachable and our cloud holds none. Options: the server asks the phone for clips when it next connects (processing stalls until then), the server processes from the transcript only and skips go-back, or the server holds the audio temporarily until processing is done. The last one breaks "never stored on our cloud", and Nir chose phone-only audio with clips re-sent on demand, so it is ruled out. Server-run processing in phase 2 therefore either waits for the phone or works from the transcript alone.
 
 **Stalled or failing processing** ([E-024](decisions.md)):
 - A recording is only swept after processing is done. A rant queued offline, or one whose processing keeps failing, keeps its audio on the phone.

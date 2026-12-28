@@ -82,7 +82,7 @@ Opportunistic background work (charging or Wi-Fi), plus catch-up on app open. Do
 | Audio is lost with the phone, or not yet processed | Audio is not stored on our side and is swept after 24 hours ([E-014](decisions.md), [E-015](decisions.md)); a rant queued offline can wait days | Transcripts are kept and later synced, so the directory survives. Only the last day of audio is at risk. iCloud device backup may hold it, but is not relied on |
 | A bad transcript cannot be redone after 24 hours | The sweep removes the audio ([E-015](decisions.md)) | Coverage check, confidence scores, user correction, and an engine chosen by the evaluation |
 | Recording not processed within 24 hours | Audio is kept until processing is done ([E-022](decisions.md)), so a stuck recording keeps audio on the phone | Retry, warn the user, let them discard by hand ([E-024](decisions.md)) |
-| Going back to the recording needs a phone that is reachable | Server-run processing in phase 2 would have no audio | Phone-only audio with clips re-sent on demand ([E-023](decisions.md)); decision card open on holding audio temporarily on our cloud |
+| Going back to the recording needs a phone that is reachable | Server-run processing in phase 2 would have no audio | Phone-only audio with clips re-sent on demand ([E-023](decisions.md), confirmed); holding audio on our cloud is ruled out |
 | Automatic classification may be wrong | Wrong type means the wrong extraction prompt | The classification evaluation below decides whether users must tag |
 | Apple on-device model context size on current devices | Determines how much chunking the on-device steps need | Read `contextSize` on a test device |
 | Cloud pricing and terms | Prices above come from an aggregator and move often | Check vendor pages and data-retention terms when choosing a vendor |
@@ -98,7 +98,7 @@ Opportunistic background work (charging or Wi-Fi), plus catch-up on app open. Do
 7. ~~What happens to a recording more than 24 hours old with no saved transcript?~~ Answered, then corrected: keep it until processing is done, retry, and warn the user ([E-022](decisions.md)).
 8. **Should the phone transcribe on-device when it has been offline for a long time?** Our lean: not in the first version, to keep one engine, and show the user that rants are waiting. Revisit if offline gaps turn out to be common.
 9. **Which vendor?** Settled by the evaluation above, with zero audio retention and no training as conditions.
-10. **Where does the audio wait while analysis can still go back to it?** Phone only with clips re-sent on demand (our recommendation), or held temporarily on our cloud until processing is done. Decision card open ([E-023](decisions.md)).
+10. ~~Where does the audio wait while analysis can still go back to it?~~ Phone only with clips re-sent on demand, or held temporarily on our cloud until processing is done. Answered: phone only, with clips re-sent on demand ([E-023](decisions.md)).
 
 ## Next step: a small evaluation before building
 
