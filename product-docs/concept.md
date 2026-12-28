@@ -23,7 +23,7 @@ People rant when something is on their mind, which is rarely when someone is rea
 Whenever these docs say processing happens "offline" or "later", they mean **not in real time**: rant does not respond while the person is speaking (P-026, confirmed).
 
 - **Recording needs no connection.** The person can record anywhere, at any time.
-- **Processing assumes a connection.** Sorting a rant into the directory happens when the phone is online. A recording made without a connection waits in a queue and is processed when it can be.
+- **Processing assumes a connection.** Transcribing and sorting a rant happens when the phone is online, because the recording is uploaded for transcription (P-027). A recording made without a connection waits in a queue and is uploaded and processed when it can be.
 - **Nothing in the first version works as a fully disconnected mode.** A private on-device mode is planned later (P-005), but the first version does not rely on it.
 
 ## Mission
@@ -84,7 +84,7 @@ Confirmed (P-017): rant detects and classifies the type automatically, so captur
 ## What rant keeps
 
 Confirmed (P-018): rant keeps the transcript and everything produced from a rant after it is recorded: its type tag, summaries, conclusions, and the topics, needs and stories in the directory. 
-Confirmed (P-020): **the recording stays on the person's device for now, and never goes to rant's cloud or to an AI service.** The person's own iCloud device backup is fine: that is their cloud, not ours. Only the transcript can be sent to rant's processing, and only with the person's consent. Nir first said the recording should not be kept at all, then changed this on 2026-12-27 to keep it locally for now.
+Confirmed (P-020, P-027): **the recording is never stored on rant's cloud.** It is uploaded to be transcribed and deleted straight after, so the audio does pass through the cloud for that moment. A copy stays on the person's phone for now. The person's own iCloud device backup is fine: that is their cloud, not ours. Sending the audio and the transcript for processing needs the person's consent. Nir first said the recording should not be kept at all, then changed this on 2026-12-27 to keep it locally for now.
 
 Confirmed (P-021): **a daily sweep removes recordings more than 24 hours old from the phone.** So the audio is a short-lived working copy. The transcript and everything derived from it are the lasting record. Because the sweep runs once a day, a recording lives between 24 and 48 hours in practice, unless the sweep is also run when the app opens (a proposal, since iOS does not guarantee a daily background job). Confirmed (P-022): the sweep **skips a recording that has no saved transcript**. It is kept until transcribed, transcription retries, and the person sees a warning, so no rant is lost.
 
@@ -92,15 +92,17 @@ Every item in the directory links to a passage of the transcript. The matching a
 
 Consequences to keep in mind:
 
-- **Transcription has to run on the phone.** Audio never goes to rant's cloud, so the cloud transcription option in [engineering-docs](../engineering-docs/README.md) is ruled out for now. Apple's on-device speech engine on iOS 26 fits. The [length trials](experiments/recording-length-trials.md) check that its accuracy is good enough.
+- **Transcription needs a connection.** The audio is uploaded, so a rant recorded offline has no transcript until the phone is online. Nir chose this because cloud transcription may be more accurate. The engine and vendor are an engineering decision, and the [length trials](experiments/recording-length-trials.md) compare them. On-device transcription stays possible for the later private mode.
+- **A rant queued offline can outlive 24 hours.** It has no transcript, so the sweep skips it (P-022) and the person sees a warning until it is uploaded and transcribed.
+- **Vendor terms matter more.** Because audio passes through a vendor, its retention and no-training terms are part of the privacy promise. Those terms are not chosen yet.
 - **The transcript has to be right the first time.** After the sweep there is no audio to redo it from, so a transcript can be re-run with a better engine only within the first day. The [length trials](experiments/recording-length-trials.md) measure whether it is good enough.
 - **The person gets a window to check.** For about a day they can replay a passage and compare it with the transcript, then the audio goes.
 - **Audio does not pile up on the phone.** Long recordings no longer need storage controls.
-- **The privacy line is simple and honest:** your voice is never sent to us. It stays on your phone for about a day, and in your own iCloud backup if you have one, and only the text is sent, with your consent. Avoid wording like "never leaves your phone", which would be untrue because of the backup.
+- **The privacy line has to be honest about the upload:** your voice is sent to be turned into text and is deleted right after, and we never store it. A copy stays on your phone for about a day, and in your own iCloud backup if you have one. Avoid "never leaves your phone" and "never sent to us", which are untrue.
 
 ## Where processing runs
 
-Confirmed (P-005): processing is in the cloud first. A transcript is sent to an AI model only with the person's consent. A private on-device mode follows on the same pipeline once it is good enough. The technical reasoning is in [engineering-docs](../engineering-docs/README.md).
+Confirmed (P-005, P-027): processing is in the cloud first. The audio is uploaded for transcription and the transcript is sent to an AI model, both only with the person's consent. A private on-device mode follows on the same pipeline once it is good enough. The technical reasoning is in [engineering-docs](../engineering-docs/README.md).
 
 The honest consequence is that "yours" means the directory lives with the person and can leave with them. It does not mean nothing ever leaves the phone. The consent screen has to say this plainly (see [user-flows.md](user-flows.md#flow-1-first-launch)).
 

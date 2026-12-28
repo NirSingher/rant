@@ -7,7 +7,7 @@ What the first version includes and what it leaves out on purpose. The aim is th
 ## Confirmed constraints
 
 - **iPhone first** (P-003), on **iOS 26 or later** (P-016). No Android in the first version.
-- **Rant keeps transcripts and derived items** (P-018). **Audio never goes to rant's cloud** (P-020). A daily sweep removes recordings more than 24 hours old from the phone (P-021). The person's own iCloud device backup may include the audio.
+- **Rant keeps transcripts and derived items** (P-018). **Audio is uploaded for transcription and deleted straight after, and is never stored on rant's cloud** (P-020, P-027). A daily sweep removes recordings more than 24 hours old from the phone (P-021). The person's own iCloud device backup may include the audio.
 - **English only** (P-004). Transcription, processing and the interface are English.
 - **Mobile is the main surface** (P-002).
 - **Cloud processing with consent first** (P-005), on-device mode later.
@@ -20,8 +20,8 @@ What the first version includes and what it leaves out on purpose. The aim is th
 |---|---|---|
 | Login gate | The app asks the person to sign in before use. See below. | [Flow 1](user-flows.md#flow-1-first-launch) |
 | Consent | A plain-language screen before any transcript is sent to a cloud model. Declining still allows recording. | [Flow 1](user-flows.md#flow-1-first-launch) |
-| Capture | One-press recording from the Action Button, a Lock Screen control, and an in-app button. Audio saved on the phone straight away, removed by the daily sweep after 24 hours. | [Flow 2](user-flows.md#flow-2-capture-a-rant) |
-| Recording without a connection | Recording always works with no connection. The recording waits in a queue and is processed when the phone is online (P-026). The person sees which recordings are queued. | [Flow 2](user-flows.md#flow-2-capture-a-rant) |
+| Capture | One-press recording from the Action Button, a Lock Screen control, and an in-app button. Audio saved on the phone straight away, removed by the daily sweep after 24 hours (kept longer if not yet transcribed). | [Flow 2](user-flows.md#flow-2-capture-a-rant) |
+| Recording without a connection | Recording always works with no connection. The recording waits in a queue and is uploaded and processed when the phone is online (P-026, P-027). The person sees which recordings are queued. | [Flow 2](user-flows.md#flow-2-capture-a-rant) |
 | Processing | Transcription, then automatic classification into the four types (P-017), extraction, and merge into the directory, run after the recording. | [Flow 3](user-flows.md#flow-3-processing-happens-later) |
 | Directory | A browsable list of topics, needs and stories. Each item opens to the person's own words from the transcript, with the audio to play while it still exists (about a day). | [Flow 4](user-flows.md#flow-4-browse-the-directory) |
 | Correction | The person can rename, merge, move or delete items, and change a rant's type. | [Flow 5](user-flows.md#flow-5-correct-the-directory) |
@@ -50,7 +50,7 @@ Confirmed (P-006): the first version has only a login gate. Accounts and sync ar
 Proposed (P-013), because the confirmed decision does not say what the gate talks to:
 
 - The gate uses a real sign-in provider, so that the identity created now is the one sync attaches to later. Sign in with Apple is the natural choice on iPhone.
-- In v1 the gate identifies the person to the app. The directory itself stays on the phone, so there is no person data on a rant server yet.
+- In v1 the gate identifies the person to the app. The gate itself stores no rant content on a server. What processing sends (audio for transcription, then text) is covered by P-027 and the consent screen.
 - The first sign-in needs a connection. After that, the gate must not block recording on a missing network, so that a rant is never lost because sign-in is slow or the phone is offline.
 
 Open: the sign-in provider, and whether the gate should appear before the first recording or after it. The proposal is before, because that is what "gate" means and because it keeps the first-launch flow short.

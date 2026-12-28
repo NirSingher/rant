@@ -25,7 +25,7 @@ The loop is the product. Capture is the part the person does every day. Everythi
 1. The person opens rant. A short screen says what it does in one line: "Say it out loud. Rant keeps it, sorts it, and gives it back when you ask."
 2. **Login gate:** sign in (proposed: Sign in with Apple, see [v1-scope.md](v1-scope.md#the-login-gate)).
 3. **Microphone permission** is requested with a reason: "To record what you say."
-4. **Consent screen**, in plain language: "To sort your rants, rant sends the text of what you say to an AI model. Your voice recordings stay on your phone, are deleted after a day, and are never sent to us. (Your own iCloud backup may include them, if you have it on.) We never train models on your words. You can turn this off and still record." Buttons: Allow, Not now. (The sentence about training is proposal P-011 and must be confirmed before it appears.)
+4. **Consent screen**, in plain language: "To sort your rants, rant sends your recording to be turned into text, and then sends the text to an AI model. The recording is deleted from our side straight after it is transcribed, and we never store it. A copy stays on your phone for a day. (Your own iCloud backup may include it, if you have it on.) We never train models on your words. You can turn this off and still record." Buttons: Allow, Not now. (The sentence about training is proposal P-011 and must be confirmed before it appears.)
 5. The person lands on the record screen with the shortcut instructions: "Set your Action Button to rant" and a link to do it.
 
 **What can go wrong:**
@@ -55,13 +55,13 @@ The person is never asked to name, label or categorize anything at this point.
 
 **Goal:** turn each recording into entries in the directory with no work from the person.
 
-1. The recording is transcribed on the phone, which needs no connection. The rest of processing (below) needs one, so when the phone is offline the recording stays queued, and it is processed when a connection is available (soon after recording if online, otherwise when charging or on Wi-Fi, otherwise at next app open).
+1. The recording is uploaded for transcription, and deleted from the cloud straight after (P-027). Both that and the rest of processing need a connection, so when the phone is offline the recording stays queued, and it is uploaded and processed when a connection is available (soon after recording if online, otherwise when charging or on Wi-Fi, otherwise at next app open).
 2. Rant detects the rant type automatically (the person does not tag it), extracts topics, needs, stories and decisions for that type, and merges them into the directory (the pipeline is in [engineering-docs](../engineering-docs/README.md)).
 3. The audio stays on the phone until the daily sweep removes recordings older than 24 hours (P-020, P-021). The recording's status moves from **waiting** to **transcribed** to **done**. Optionally a quiet notification says "Rant sorted 3 recordings", with no content in it.
 
 **What can go wrong:**
 - No connection or consent not given. Status stays **queued**, with the reason shown ("waiting for a connection" or "waiting for your permission"). The recording is processed when the reason goes away. Because the transcript is saved first, the daily sweep can remove old audio without losing the rant (P-021, P-022).
-- Processing fails. Status shows **needs retry** and rant retries later. The audio is still on the phone while it is under 24 hours old, so a failure can be retried. If a recording over 24 hours old still has no saved transcript, the sweep skips it (P-022), transcription keeps retrying, and the person sees a warning on that recording, for example "This rant is not transcribed yet. It is kept on your phone until it is." The wording is a draft.
+- Processing fails. Status shows **needs retry** and rant retries later. The audio is still on the phone, so a failure can be retried. A recording over 24 hours old with no saved transcript is skipped by the sweep (P-022), for example one queued offline for days. Transcription keeps retrying, and the person sees a warning on that recording, for example "This rant is not transcribed yet. It is kept on your phone until it is." The wording is a draft.
 - A recording was classified wrongly. The person can change its type (Flow 5). How often this happens is what the [classification experiment](experiments/rant-type-classification.md) measures.
 
 ## Flow 4: Browse the directory
@@ -102,7 +102,7 @@ Rant never sends a reflection unprompted in v1.
 Proposed (P-012), included in v1 only if Nir confirms it.
 
 1. In Settings the person taps **Export**. Rant produces a folder of Markdown files (transcripts, tags, summaries and the directory) and opens the share sheet.
-2. In Settings the person taps **Delete everything**, confirms, and rant deletes any remaining audio, the transcripts and the directory from the phone and from anywhere rant sent them (see the open question on cloud retention in [decisions.md](decisions.md#open-questions)).
+2. In Settings the person taps **Delete everything**, confirms, and rant deletes any remaining audio, the transcripts and the directory from the phone and asks the vendors to delete anything they still hold (see the open question on cloud retention in [decisions.md](decisions.md#open-questions)).
 
 ## Flows left out of v1
 
