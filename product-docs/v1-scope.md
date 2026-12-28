@@ -7,7 +7,7 @@ What the first version includes and what it leaves out on purpose. The aim is th
 ## Confirmed constraints
 
 - **iPhone first** (P-003), on **iOS 26 or later** (P-016). No Android in the first version.
-- **Rant keeps transcripts and derived items** (P-018). **Audio is uploaded for transcription, kept until processing is done, then deleted from the cloud** (P-020, P-027, P-028). A daily sweep removes recordings more than 24 hours old from the phone, but not before their processing is done (P-021, P-022). The person's own iCloud device backup may include the audio.
+- **Rant keeps transcripts and derived items** (P-018). **Audio is uploaded for transcription and deleted from the cloud straight after each transcription. The original stays on the phone until processing is done** (P-020, P-027, P-028). A daily sweep removes recordings more than 24 hours old from the phone, but not before their processing is done (P-021, P-022). The person's own iCloud device backup may include the audio.
 - **English only** (P-004). Transcription, processing and the interface are English.
 - **Mobile is the main surface** (P-002).
 - **Cloud processing with consent first** (P-005), on-device mode later.

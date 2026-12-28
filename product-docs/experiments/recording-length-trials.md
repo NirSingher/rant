@@ -66,7 +66,7 @@ Proposed thresholds, not agreed. Cost needs real vendor prices at the time of th
 | Time to done for a 30-minute rant | 10 minutes or less once the phone is online and the recording is at the front of the queue | 10 to 30 minutes | over 30 minutes |
 | Cost of a heavy user for a month | At most the price we would be willing to charge for it (to be set, for example under a small fraction of a subscription price) | Within 2 times that | Over 2 times |
 
-Audio is gone after processing and the sweep (P-021, P-028), so the transcript has to be right unless the analysis catches it while the audio still exists. Count how often the analysis would need to go back to the original recording, and whether it can fix the problem. The engine that passes decides the transcription choice, and cloud is the default (P-027).
+Audio is gone after processing and the sweep (P-021, P-028), so the transcript has to be right unless the analysis catches it while the audio still exists. Count how often the analysis needs a clip re-sent from the original, how long it waits for the phone to send it, and whether the second look fixes the problem. The engine that passes decides the transcription choice, and cloud is the default (P-027).
 
 The pass line is applied to the length where the result holds, which gives the answer, not a single yes or no: "rant works well up to 30 minutes in one piece, and needs chunking beyond that".
 
