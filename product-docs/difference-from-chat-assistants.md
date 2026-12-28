@@ -45,7 +45,7 @@ Every item links back to the person's own words, kept distinct from what the AI 
 Proposed (P-011, P-012), not yet confirmed by Nir:
 
 - The directory is plain Markdown the person can export and delete at any time.
-- Consumer ChatGPT [may train on dictation audio by default](https://gizmodo.com/chatgpts-new-live-dictation-feature-lets-you-rant-for-as-long-as-you-want-2000842516). Rant also sends audio to the cloud to be transcribed, so the difference is in the terms and not in where the audio goes: rant would delete the audio straight after transcription, never store it on its cloud, and commit never to train on recordings or transcripts, and to send audio and transcripts to a cloud model only with consent.
+- Consumer ChatGPT [may train on dictation audio by default](https://gizmodo.com/chatgpts-new-live-dictation-feature-lets-you-rant-for-as-long-as-you-want-2000842516). Rant also sends audio to the cloud to be transcribed, so the difference is in the terms and not in where the audio goes: rant would delete the audio as soon as processing is done, not keep it on its cloud, and commit never to train on recordings or transcripts, and to send audio and transcripts to a cloud model only with consent.
 
 Even with cloud processing, this is a real difference in terms. It is only a difference if we keep the promise, so Nir needs to confirm it before it goes into any product text.
 

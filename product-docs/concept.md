@@ -84,21 +84,23 @@ Confirmed (P-017): rant detects and classifies the type automatically, so captur
 ## What rant keeps
 
 Confirmed (P-018): rant keeps the transcript and everything produced from a rant after it is recorded: its type tag, summaries, conclusions, and the topics, needs and stories in the directory. 
-Confirmed (P-020, P-027): **the recording is never stored on rant's cloud.** It is uploaded to be transcribed and deleted straight after, so the audio does pass through the cloud for that moment. A copy stays on the person's phone for now. The person's own iCloud device backup is fine: that is their cloud, not ours. Sending the audio and the transcript for processing needs the person's consent. Nir first said the recording should not be kept at all, then changed this on 2026-12-27 to keep it locally for now.
+Confirmed (P-020, P-027): **the recording is not kept on rant's cloud beyond processing.** It is uploaded to be transcribed, and the uploaded copy is deleted when processing is done (P-028). The audio does pass through the cloud, and sits there until then. A copy stays on the person's phone for now. The person's own iCloud device backup is fine: that is their cloud, not ours. Sending the audio and the transcript for processing needs the person's consent. Nir first said the recording should not be kept at all, then changed this on 2026-12-27 to keep it locally for now.
 
-Confirmed (P-021): **a daily sweep removes recordings more than 24 hours old from the phone.** So the audio is a short-lived working copy. The transcript and everything derived from it are the lasting record. Because the sweep runs once a day, a recording lives between 24 and 48 hours in practice, unless the sweep is also run when the app opens (a proposal, since iOS does not guarantee a daily background job). Confirmed (P-022): the sweep **skips a recording that has no saved transcript**. It is kept until transcribed, transcription retries, and the person sees a warning, so no rant is lost.
+Confirmed (P-021): **a daily sweep removes recordings more than 24 hours old from the phone.** So the audio is a short-lived working copy. The transcript and everything derived from it are the lasting record. Because the sweep runs once a day, a recording lives between 24 and 48 hours in practice, unless the sweep is also run when the app opens (a proposal, since iOS does not guarantee a daily background job). Confirmed (P-022, amended by P-028): the sweep **skips a recording that has not been fully processed**. It is kept until processing is done, processing retries, and the person sees a warning, so no rant is lost.
+
+Confirmed (P-028): **audio is kept until processing is done, and not only until it is transcribed.** Processing means transcription and analysis. If something does not make sense to the analysis, it can go back to the original recording and check. Our reading, not Nir's words, is that this holds for both copies: the uploaded one is deleted when processing is done, and the phone's sweep waits for it too.
 
 Every item in the directory links to a passage of the transcript. The matching audio can be played only while it still exists, in the first day or so after the rant.
 
 Consequences to keep in mind:
 
 - **Transcription needs a connection.** The audio is uploaded, so a rant recorded offline has no transcript until the phone is online. Nir chose this because cloud transcription may be more accurate. The engine and vendor are an engineering decision, and the [length trials](experiments/recording-length-trials.md) compare them. On-device transcription stays possible for the later private mode.
-- **A rant queued offline can outlive 24 hours.** It has no transcript, so the sweep skips it (P-022) and the person sees a warning until it is uploaded and transcribed.
+- **A rant queued offline can outlive 24 hours.** It is not processed yet, so the sweep skips it (P-022, P-028) and the person sees a warning until it is uploaded and processed.
 - **Vendor terms matter more.** Because audio passes through a vendor, its retention and no-training terms are part of the privacy promise. Those terms are not chosen yet.
-- **The transcript has to be right the first time.** After the sweep there is no audio to redo it from, so a transcript can be re-run with a better engine only within the first day. The [length trials](experiments/recording-length-trials.md) measure whether it is good enough.
+- **The analysis can check the original.** While processing runs, an unclear passage can be re-listened to or re-transcribed, so the transcript does not have to be perfect first time. Once processing is done and the sweep has run, there is no audio left to redo it from. The [length trials](experiments/recording-length-trials.md) measure how often that check is needed.
 - **The person gets a window to check.** For about a day they can replay a passage and compare it with the transcript, then the audio goes.
 - **Audio does not pile up on the phone.** Long recordings no longer need storage controls.
-- **The privacy line has to be honest about the upload:** your voice is sent to be turned into text and is deleted right after, and we never store it. A copy stays on your phone for about a day, and in your own iCloud backup if you have one. Avoid "never leaves your phone" and "never sent to us", which are untrue.
+- **The privacy line has to be honest about the upload:** your voice is sent to be turned into text and analyzed, and we delete it as soon as that is done. A copy stays on your phone for about a day, and in your own iCloud backup if you have one. Avoid "never leaves your phone" and "never sent to us", which are untrue.
 
 ## Where processing runs
 
