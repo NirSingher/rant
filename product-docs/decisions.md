@@ -1,6 +1,6 @@
 # Decisions
 
-Status: living log · Updated: 2026-12-26
+Status: living log · Updated: 2027-01-01
 
 Every product decision, who made it, and whether it is settled. Only Nir confirms a decision. Rows marked **proposed** are suggestions that appear in the docs and are not yet agreed. Engineering decisions are in [engineering-docs/decisions.md](../engineering-docs/decisions.md).
 
@@ -34,6 +34,8 @@ Every product decision, who made it, and whether it is settled. Only Nir confirm
 | P-027 | 2026-12-28 | **The recording is uploaded for transcription and the vendor's copy is deleted straight after each transcription.** Audio does pass through the cloud, and Nir chose this over on-device transcription because it may be more accurate. Which engine and vendor is an engineering decision. | confirmed | [concept.md](concept.md#what-rant-keeps) |
 | P-028 | 2026-12-28 | **Audio is kept until processing is done, not only until it is transcribed.** Processing means transcription and analysis. The original stays **on the phone** until processing is done, and the phone's daily sweep leaves a recording alone until then (changing the "no saved transcript" condition in P-022). Nothing sits in the cloud meanwhile: the vendor's copy goes straight after each transcription. If something does not make sense to the analysis, the phone cuts that passage out of the original, sends the clip to the vendor again, and deletes it after. Analysis that needs a clip waits until the phone can send it. | confirmed | [concept.md](concept.md#what-rant-keeps) |
 | P-015 | 2026-12-26 | The early tests (Action Button capture, recording-length trials, connecting the dots, and rant-type classification) run as experiments before the app is built out. The first three are Nir's; the fourth was added after P-017, with the success thresholds in each doc. All thresholds are proposals. | **proposed** | [experiments/README.md](experiments/README.md) |
+| P-029 | 2027-01-01 | The road ahead is five milestones (cheap proofs, capture to transcript, the directory, real use by a few people, how far and for whom), each ending in a gate. Risks are grouped as tech, UX and value, each with one question and about three experiments, and each marked by whether it matters to Nir alone or to others. The order and every threshold are proposals. | **proposed** | [milestones.md](milestones.md), [risks/README.md](risks/README.md) |
+| P-030 | 2027-01-01 | The app will probably be built whatever the experiments say, because Nir needs it. The experiments decide what to fix first, and how far and for whom to build (a tool for Nir, or a product for others), not whether it exists. | confirmed (Nir: "probably go ahead anyway") | [milestones.md](milestones.md#two-questions-not-one) |
 
 ## Open questions
 
