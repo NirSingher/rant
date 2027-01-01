@@ -56,3 +56,13 @@ Find a product doc by what you want to know. For the list of docs with their sta
 | How accurate the rant-type detection is | [experiments/rant-type-classification.md](experiments/rant-type-classification.md) |
 | Whether rant finds real connections between notes | [experiments/connecting-the-dots.md](experiments/connecting-the-dots.md) |
 | Where results are recorded | The "Results" section at the end of each experiment doc |
+
+## Milestones and risks
+
+| I want to know... | Go to |
+|---|---|
+| The steps ahead and what gate ends each | [milestones.md](milestones.md) |
+| All risks, ranked, and what combinations of results mean | [risks/README.md](risks/README.md) |
+| Whether capture, transcription, the directory or cost could fail | [risks/tech.md](risks/tech.md) |
+| Whether people will press the button, accept no reply, understand the directory | [risks/ux.md](risks/ux.md) |
+| Whether people will come back, trust it, or prefer a chat assistant | [risks/value.md](risks/value.md) |

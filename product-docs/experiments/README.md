@@ -41,3 +41,7 @@ Every experiment doc has the same parts: what it tries, setup, how to run it, wh
 ## Relation to the engineering evaluation
 
 [engineering-docs/conclusions.md](../../engineering-docs/conclusions.md) proposes a small evaluation of transcription engines and a prototype of one-gesture capture. The first two experiments here, and the classification one, are the product-side version of the same work and should share their recordings and prototype, so that nothing is collected twice.
+
+## Beyond these four
+
+The wider set of risks and experiments, including UX and value tests that need real users, is in [risks/README.md](../risks/README.md), and the order of work is in [milestones.md](../milestones.md).

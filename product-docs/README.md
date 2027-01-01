@@ -17,6 +17,11 @@ Product vision, mission, specs, user flows, experiments and decisions for rant. 
 | [experiments/recording-length-trials.md](experiments/recording-length-trials.md) | How do transcription and processing hold up as recordings get longer? | Proposed | 2026-12-26 |
 | [experiments/rant-type-classification.md](experiments/rant-type-classification.md) | Does rant detect a rant's type accurately enough that the person never has to tag it? | Proposed | 2026-12-26 |
 | [experiments/connecting-the-dots.md](experiments/connecting-the-dots.md) | Does rant find real, useful connections between separate voice notes? | Proposed | 2026-12-26 |
+| [milestones.md](milestones.md) | What are the steps from here to knowing whether rant is worth building out, and what gate ends each? | Proposed | 2027-01-01 |
+| [risks/README.md](risks/README.md) | What could make rant not work, and how do we find out? | Proposed | 2027-01-01 |
+| [risks/tech.md](risks/tech.md) | Can we build it: capture, transcription, directory coherence, cost? | Proposed | 2027-01-01 |
+| [risks/ux.md](risks/ux.md) | Can people use it as intended: habit, no reply, the directory, the four types? | Proposed | 2027-01-01 |
+| [risks/value.md](risks/value.md) | Would people want it and keep it: connections, return, trust, versus a chat assistant? | Proposed | 2027-01-01 |
 
 ## Find by topic
 
