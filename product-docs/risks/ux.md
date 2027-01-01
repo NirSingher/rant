@@ -6,6 +6,8 @@ Can people use rant the way it is meant to be used. How to read these: [README.m
 
 ## U1 Capture habit
 
+**Matters for:** both. Nir can run the diary alone, as a single case.
+
 **Question:** When the urge to rant hits, does the person actually press the button, and can they end the rant without friction?
 
 **Why it matters:** Capture that works in the lab does not help if people forget it exists, or hesitate, or lose the end of a rant because stopping is awkward. The time between the urge and the press is the window where the rant happens or does not.
@@ -21,6 +23,8 @@ Can people use rant the way it is meant to be used. How to read these: [README.m
 **If it is real:** change the trigger, add a gentle reminder at the person's own chosen time (not a streak), and set the silence rule by the result.
 
 ## U2 Speaking with no reply
+
+**Matters for:** both, but Nir's answer is one answer. Experiments 1 and 3 need other people to say whether it holds for most.
 
 **Question:** Is it satisfying to talk and hear nothing back, or do people feel the need for a response in the moment?
 
@@ -38,6 +42,8 @@ Can people use rant the way it is meant to be used. How to read these: [README.m
 
 ## U3 The directory is understandable and not a chore
 
+**Matters for:** mostly others. Nir knows how it works, so first-time understanding needs fresh eyes. The correction count matters for both.
+
 **Question:** Within a minute of opening the directory, does the person know what they are looking at, and how much do they have to fix?
 
 **Why it matters:** The product is the directory (P-009). If it reads like a wall of generated text, or needs constant correction, it becomes homework and people stop.
@@ -53,6 +59,8 @@ Can people use rant the way it is meant to be used. How to read these: [README.m
 **If it is real:** change the presentation before touching the analysis: lead with a few items and a "see more", show the person's own words first and the label second, and apply corrections automatically to future rants so that one fix is enough.
 
 ## U4 The four types fit how people rant
+
+**Matters for:** both. Experiments 1 and 3 can be run on Nir's own rants. Experiment 2 needs others.
 
 **Question:** Do the four types (vent, journal and memory, brainstorm, plan and decide) match what people say, and is a wrong type noticed and annoying?
 

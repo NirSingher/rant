@@ -6,6 +6,8 @@ Would people want rant, and keep wanting it. How to read these: [README.md](READ
 
 ## V1 Connections worth having
 
+**Matters for:** both. Experiments 1 and 3 can run on Nir alone. The weekly letter needs others, and shows whether it holds beyond Nir.
+
 **Question:** Does rant show the person something true about their own rants that they had not seen, and that is worth knowing?
 
 **Why it matters:** This is the central bet. If a pile of transcripts or a chat's memory does as well, the positioning in [difference-from-chat-assistants.md](../difference-from-chat-assistants.md) is wrong.
@@ -21,6 +23,8 @@ Would people want rant, and keep wanting it. How to read these: [README.md](READ
 **If it is real:** see [what to do with the result](../experiments/connecting-the-dots.md#what-to-do-with-the-result).
 
 ## V2 People come back
+
+**Matters for:** Nir's own return matters to him, and the rest only matters for the product. Experiment 2 includes Nir, and experiments 1 and 3 need others.
 
 **Question:** Do people rant again the next week, and do they open the directory without being asked?
 
@@ -38,6 +42,8 @@ Would people want rant, and keep wanting it. How to read these: [README.md](READ
 
 ## V3 People trust it with the real stuff
 
+**Matters for:** others only, for the most part. Nir has accepted cloud processing (P-005, P-027). Run it in M3 and not before.
+
 **Question:** Will people say the things that matter when they know the audio is uploaded for transcription, and the transcript goes to a cloud model?
 
 **Why it matters:** People vent things they would not put in a note. If they hold back, the directory is built from the safe parts and is quietly worth less. Audio upload was a deliberate choice for accuracy (P-027), so this is its price.
@@ -53,6 +59,8 @@ Would people want rant, and keep wanting it. How to read these: [README.md](READ
 **If it is real:** move the on-device mode earlier, shorten what is said up front to one honest line, show a visible "deleted from the vendor" confirmation, and never overstate. P-027 means the wording must not say audio is never sent ([decisions.md](../decisions.md)).
 
 ## V4 A dedicated app beats a chat assistant with a good prompt
+
+**Matters for:** both. Nir can run experiment 1 on himself, which answers his own first question. Experiment 3 on price needs others.
 
 **Question:** Is rant better than ChatGPT or Claude with voice and a well-written prompt, for someone who wants what rant promises?
 

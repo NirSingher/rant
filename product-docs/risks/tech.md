@@ -6,6 +6,8 @@ Can we build it, and will it hold up. How to read these: [README.md](README.md#h
 
 ## T1 Capture
 
+**Matters for:** both. For Nir it is the core of his use.
+
 **Question:** Can one press start a recording from a locked iPhone, every time, and is the audio safe afterwards?
 
 **Why it matters:** Capture that needs a second gesture breaks the first promise ([mission](../concept.md#mission)). iOS limits starting audio from a locked or background state, and developers report failures (audio session errors, Live Activity start errors). The engineering docs list this as the top risk.
@@ -21,6 +23,8 @@ Can we build it, and will it hold up. How to read these: [README.md](README.md#h
 **If it is real:** use the most reliable trigger as the main one and say so honestly in the app, add a "you are recording" confirmation (haptic and a sound), and write down which situations do not work. If no trigger is good enough, the promise changes, and that goes back to Nir.
 
 ## T2 Transcription on real rants
+
+**Matters for:** both. Other people's voices and accents need others to test.
 
 **Question:** Are the words right when the speaker is walking, upset, fast, or in a car, and does upload work on a bad connection?
 
@@ -38,6 +42,8 @@ Can we build it, and will it hold up. How to read these: [README.md](README.md#h
 
 ## T3 The directory stays coherent
 
+**Matters for:** both. Nir meets it first, after a few months.
+
 **Question:** After 30, 60 or 100 notes, is the directory still one sensible picture, or a mess of duplicates and wrong merges?
 
 **Why it matters:** The promise is a directory that is better after months. The risky step is merge: a topic merged wrongly cannot be recovered by a later step, and an over-cautious merge makes a pile of near-duplicate topics. This is the part of the product a chat assistant does not do.
@@ -53,6 +59,8 @@ Can we build it, and will it hold up. How to read these: [README.md](README.md#h
 **If it is real:** make the merge conservative and show uncertain links as suggestions the person confirms, keep the rebuild-from-transcripts path as a repair tool, and show fewer, surer items. Every directory item keeping its link to the transcript ([v1-scope](../v1-scope.md#leaving-room-for-the-process-side)) is what makes this recoverable.
 
 ## T4 Cost and background processing
+
+**Matters for:** both. Background reliability is Nir's too. Cost against a price only matters for others.
 
 **Question:** What does a heavy user cost per month, and does the queue actually finish when the person does not open the app?
 
